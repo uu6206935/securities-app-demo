@@ -1,0 +1,50 @@
+/* welcome.css — はじめの画面・ログイン・新規登録(下のタブなし。灰色の地) */
+.wl{background:#f3f3f3;color:#111}
+/* 縦に動く部分にも地の色を付ける(低い画面で動かしたとき、main.js がステータスバーの所に同じ色の帯を重ねる) */
+.wl .scr-body{background:#f3f3f3}
+/* 太字は参考(ヒラギノの太字)の黒さに合わせて少し太く。入っている Noto Sans JP は 700 と 800 の間の太さを出せないので、
+   白いボタンは 800、「パスキー認証」は 700 に細い縁取りを足して中間の太さにする(赤いボタンの白い字は 700 のままで合っている) */
+.wl-welcome .btn-white{font-weight:800}
+.wl-pk{font-weight:700;-webkit-text-stroke:.15px currentColor}
+
+/* ---- はじめの画面 ---- */
+.wl-hero{width:206px;height:130px;margin:186px auto 0}
+.wl-lead{margin-top:47px;font-size:21px;line-height:27.5px;font-weight:700;text-align:center;letter-spacing:0}
+.wl-acts{display:flex;flex-direction:column;gap:16px;padding:0 16px;margin-top:23px}
+.wl .btn{padding-bottom:2px}
+
+/* ---- ログイン ---- */
+.wl-title{margin-top:176.5px;font-size:21px;line-height:32px;font-weight:700;text-align:center}
+.wl-card{margin:14.5px 15px 0;padding:20px 15px 17px;background:#fff;border-radius:9px;text-align:center}
+.wl-ics{display:flex;justify-content:center;gap:25px;color:#363636}
+.wl-ic{width:46px;height:46px;overflow:visible;transition:color .2s}
+.wl-pk{margin-top:18.5px;font-size:15.5px;line-height:22px}
+.wl-card .btn{height:47px;margin-top:16.5px;padding-bottom:3px}
+.wl-sub{margin-top:14px;font-size:13.5px;line-height:20px;font-weight:500}
+.wl-sub a{color:var(--link);font-weight:800;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(26,67,200,.7);text-underline-offset:.5px;-webkit-text-stroke:.15px currentColor}
+
+/* ログインを押したあとの見本の演出:指紋と顔の枠が赤く光る */
+.wl-card .btn:disabled{opacity:1;cursor:default}
+.is-auth .wl-sub a{pointer-events:none}
+.is-auth .wl-ic{color:var(--red);animation:wlGlow .5s ease-in-out infinite alternate}
+.is-auth .wl-face{animation-delay:.25s}
+.is-auth .wl-pk{color:var(--red)}
+.is-done .wl-ic{animation:none;color:var(--green)}
+.is-done .wl-pk{color:var(--green)}
+@keyframes wlGlow{from{filter:drop-shadow(0 0 0 rgba(215,51,11,0));transform:scale(1)}to{filter:drop-shadow(0 0 6px rgba(215,51,11,.55));transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.is-auth .wl-ic{animation:none}}
+
+/* ---- 新規登録(見本) ---- */
+.wl-head{position:relative;display:flex;align-items:center;justify-content:center;height:calc(var(--top) + 48px);background:#f3f3f3}
+.wl-head h1{font-size:17px;font-weight:700}
+.wl-back{position:absolute;left:6px;bottom:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#333}
+.wl-back .ic{width:26px;height:26px}
+.wl-intro{padding:10px 16px 0;font-size:14px;line-height:22px;text-align:center;color:#333}
+.wl-steps{margin:18px 15px 0;padding:6px 16px;background:#fff;border-radius:9px}
+.wl-steps li{display:flex;gap:12px;padding:14px 0}
+.wl-steps li+li{border-top:1px solid #ececec}
+.wl-steps .no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:14px;font-weight:700;line-height:26px;text-align:center}
+.wl-steps b{display:block;font-size:15px;line-height:26px}
+.wl-steps p{margin-top:2px;font-size:13px;line-height:20px;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
+.wl-signup .wl-acts{margin-top:24px}
+.wl-sub-out{margin:18px 0 28px;text-align:center}

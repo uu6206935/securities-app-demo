@@ -1,0 +1,87 @@
+/* account.css — アカウント画面(連携サービスのカード)と設定一覧 */
+.ac .scr-body{background:var(--bg)}
+/* 上のステータスバーの所の帯(地と同じ色。縦に動かしたとき、カードがここにもぐる) */
+.ac-sb{background:var(--bg)}
+
+/* 上：人のアイコン + 名前、右に「設定一覧」 */
+.ac-head{display:flex;align-items:center;justify-content:space-between;padding:12px 7px 0 9px}
+.ac-user{display:flex;align-items:center;gap:4px;font-size:22px;font-weight:700;line-height:30px;letter-spacing:.01em}
+.ac-user .ic{width:26px;height:26px;margin-left:-1px}
+.ac-user span{position:relative;top:-2px}
+.ac-set{display:flex;align-items:center;gap:6px;height:40px;padding:0 11px;border:1px solid #dadada;border-radius:10px;background:#fff;font-size:16px;font-weight:600;letter-spacing:.01em}
+.ac-set .ic{width:22px;height:22px}
+
+/* 連携サービスのカード */
+.ac-list{display:flex;flex-direction:column;gap:16px;padding:15px 8px 0 9px}
+.ac-card{padding:14px 16px 16px;border-radius:10px;box-shadow:0 0 3px rgba(0,0,0,.05)}
+.ac-name{display:flex;align-items:center;gap:3px;font-size:16px;font-weight:700;line-height:22px}
+.ac-name.latin{letter-spacing:-.02em}  /* 英字だけの見出し(ABC LIFEPLAN)は少し詰める */
+.ac-i{display:flex;color:#606060;position:relative;top:1px}
+.ac-i .ic{width:19px;height:19px}
+/* ボタンのない行(ABCネクスト銀行)は 19px、ボタンのある行は 31px(参考の枠の位置に合わせた高さ)。
+   ボタンのないカードは、下の余白を 1px 減らしてカードの高さを変えない(枠だけを参考どおり 1px 下げる) */
+.ac-state{display:flex;align-items:center;justify-content:space-between;margin-top:5px;min-height:19px}
+.ac-state.has-btn{min-height:31px}
+.ac-card:has(> .ac-state:not(.has-btn)){padding-bottom:15px}
+.ac-state .st{display:flex;align-items:center;gap:5px;font-size:14px;color:#6b6b6b;line-height:18px}
+/* 緑の丸は参考どおり青みのない緑(共通の --green より少し濃い。この画面だけ) */
+.ac-state .st i{width:12px;height:12px;border-radius:50%;background:#00ac00}
+.ac-state .st.off i{background:#c4c4c4}
+/* 高さは 32px。下に 1px はみ出させ、行の高さ(31px)と下の枠の位置は変えない */
+.ac-act{height:32px;margin:0 0 -1px;padding:0 7px;gap:3px;border-color:#d4d4d4;border-radius:8px;font-size:14px}
+.ac-act .ic{width:17px;height:17px}
+.ac-act[data-act="unlink"] .ic{width:18px;height:18px;margin-right:-1px}
+.ac-act[data-act="edit"] .ic{color:#444}
+.ac-act.done{color:var(--red)}
+
+/* リンクの枠：細い線で囲み、行の間にも線 */
+.ac-links{margin-top:16px;border:1px solid #e6e6e6;border-radius:8px;overflow:hidden}
+.ac-links li+li{border-top:1px solid #e6e6e6}
+.ac-links + .ac-links{margin-top:15px}
+.ac-links a,.ac-links li[data-item]{display:flex;align-items:center;min-height:46px;padding:0 17px 0 16px;font-size:16px;font-weight:500;color:#2e2e2e;background:#fff}
+/* 名前は「…」で切らない。幅 340px 以下では 15px にして1行に収め、それでも入らなければ文節で2行に折り返す */
+.ac-links .tx{flex:1;min-width:0;padding:11px 0;letter-spacing:-.01em;word-break:auto-phrase}
+@media (max-width:340px){.ac-links a,.ac-links li[data-item]{font-size:15px}}
+.ac-links a .ic{width:18px;height:18px;color:#666}
+.ac-links.off a{color:var(--mute)}
+.ac-links.off a .ic{color:#b8b8b8}
+/* 並び替え中：右につまみ(押したまま上下、または ↑↓キーで動かす)。つかんでいる行は少し浮かせる */
+.ac-links.editing li{position:relative;box-sizing:content-box;transition:box-shadow .15s}  /* 行の間の線を高さの外に出し、ふだんの行(47px)と同じ高さに */
+.ac-grip{flex:none;align-self:stretch;display:flex;align-items:center;justify-content:center;width:40px;margin-right:-12px;color:#8a8a8a;cursor:grab;touch-action:none}
+.ac-grip:focus-visible{outline:2px solid var(--red);outline-offset:-6px;border-radius:8px;color:var(--ink)}
+.ac-links li.drag{background:#fafafa;box-shadow:0 2px 10px rgba(0,0,0,.14);z-index:1}
+.ac-links li.drag .ac-grip{cursor:grabbing;color:var(--ink)}
+
+.ac-add{width:calc(100% - 18px);margin:16px 9px 24px;gap:6px;font-size:14px;border-radius:10px}
+.ac-add .ic{width:18px;height:18px}
+
+/* 確認のシート(解除・ログアウト) */
+.ac-sheet{padding:0 20px calc(var(--bot) + 16px)}
+.ac-sheet:focus{outline:none}
+.ac-sheet h2{margin-top:10px;font-size:17px;font-weight:700;text-align:center;line-height:1.5}
+.ac-sheet p{margin-top:10px;font-size:14px;color:var(--sub);line-height:1.6}
+.ac-sheet-btns{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+
+/* ---- 設定一覧 ---- */
+.ac-bar{position:relative;border-bottom:1px solid #ececec}
+.ac-back{position:absolute;left:6px;bottom:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.ac-back .ic{width:26px;height:26px}
+.ac-sbody{padding:0 9px 24px}
+.ac-sh{padding:18px 8px 8px;font-size:13px;font-weight:700;color:var(--sub)}
+.ac-group{overflow:hidden;border-radius:10px}
+.ac-group li+li{border-top:1px solid #ececec}
+.ac-row{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 14px 8px 16px;font-size:15px;text-align:left}
+.ac-row > .ic{width:22px;height:22px;color:#555}
+.ac-row .lb{flex:1;min-width:0;display:flex;flex-direction:column}
+.ac-row small{font-size:12px;color:var(--sub);line-height:1.4;margin-top:1px}
+.ac-row .chev{width:20px;height:20px;color:#a0a0a0}
+.ac-row .ext{width:20px;height:20px;color:#666}
+.ac-row .val{font-size:14px;color:var(--sub)}
+.ac-group + .ac-group{margin-top:24px}
+.ac-logout{justify-content:center;color:var(--red);font-weight:700}
+.ac-copy{margin-top:20px;text-align:center;font-size:11px;color:var(--mute)}
+/* トグル(押すと切り替わる) */
+.ac-tg{flex:none;position:relative;width:46px;height:28px;border-radius:14px;background:#d4d4d4;transition:background .2s}
+.ac-tg i{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.ac-tg.on{background:var(--green)}
+.ac-tg.on i{transform:translateX(18px)}

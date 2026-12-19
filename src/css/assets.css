@@ -1,0 +1,117 @@
+/* assets.css — 資産一覧(資産情報タブ)と、資産を押したときに下から出る詳細シート */
+.as .scr-body{background:#fff;padding-bottom:16px}
+.as-head .scr-title{height:44px;padding-top:11px;font-size:13.5px}
+
+/* ---- 資産総額・評価損益 ---- */
+.as-sum{display:grid;grid-template-columns:auto 1fr;padding:21px 16px 0;column-gap:8px}
+.as-sum-hd{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;height:30px}
+.as-sum-hd h2{font-size:21px;font-weight:700;line-height:30px;letter-spacing:.01em}
+.as-about{padding-top:2.5px;gap:0;font-size:13.4px;color:#7a7a7a;margin-right:-1px}
+.as-about .ic{width:17px;height:17px;margin-left:-2px}
+.as-about .ic circle[fill=none]{stroke-width:2}   /* 参考画像は丸の線が太い */
+.as-sum-l{grid-row:2 / span 2;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:3px}
+.as-trend{margin:8px 0 0 2px;color:#c80d2c}
+.as-sum-l span{margin-top:8px;font-size:13.4px;line-height:18px;color:#333}
+.as-total{margin:5px -3px 0 0;height:34px;line-height:34px;text-align:right;white-space:nowrap}
+.as-total b{font-size:29px;font-weight:700;color:#000;letter-spacing:.005em}
+.as-total small{margin-left:3px;font-size:15px;color:#222}
+.as-pl{margin:4.5px -1px 0 0;height:22px;line-height:22px;text-align:right;font-size:17px;white-space:nowrap}
+
+/* 絞り込み・並び替えのボタン */
+/* 長い文言(絞り込み(外国債券) など)でも折り返さず、狭い画面では横に動かして見る */
+.as-tools{display:flex;gap:8px;padding:10px 16px 0;overflow-x:auto;scrollbar-width:none}
+.as-tools::-webkit-scrollbar{display:none}
+.as-tool{flex:none;white-space:nowrap;height:31px;padding:0 6.25px;border-color:#e0e0e0;border-radius:7px;font-size:13px;letter-spacing:.01em}
+.as-tool:first-child{padding:0 7.5px}
+.as-tool .ic{width:20px;height:20px;margin:0 -1px 0 -2px}
+.as-tool.on{color:var(--red);border-color:#f0c4b8}
+
+/* ---- 資産の帯カード ---- */
+.as-list{display:flex;flex-direction:column;gap:7px;padding:16px 16px 0}
+.as-card{display:grid;grid-template-rows:24px 24px 32px 23px;height:118px;padding:8px 6.5px 7px 8.5px;box-shadow:0 1px 4px rgba(0,0,0,.22),0 3px 7px rgba(0,0,0,.14)}
+.as-card>div{display:flex;align-items:center;min-width:0}
+.as-card .pill{height:24px;padding:2px 6px 0;font-size:13px;border-radius:12px;background:rgba(255,255,255,.75)}
+.as-card .cd{margin-left:9px;font-size:15px}
+/* 伏せ字の〇は、参考画像どおり丸どうしが接するくらいに詰め、線を淡く見せる */
+.as-card .cd.ph{font-size:15.3px;font-weight:300;letter-spacing:-2px;position:relative;top:1px;opacity:.7}
+.as-card .bk{margin-left:auto;padding:2px 6.5px 0}
+.as-card .mn{margin:0 .5px 0 4.5px;width:24.5px;justify-content:center;padding:2px 0 0}
+/* コードのない資産(債券など)は、参考画像どおり札が少し横に大きい */
+.as-card.nocode .pill{padding:2px 8.5px 0}
+.as-card.nocode .mn{width:28.5px;margin-left:4px;padding:2px 0 0}
+.as-card .r2,.as-card .r3,.as-card .r4{justify-content:space-between;padding-right:1px}
+.as-card .r3{position:relative;top:-1px}
+.as-card .nm{font-size:15.3px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.as-card .nm.ph{position:relative;top:1.5px;font-weight:300;font-size:15.3px;letter-spacing:-1.9px;padding-right:2px;opacity:.75}
+.as-card .qt{font-size:15px;flex:none;margin-left:8px}
+.as-card .pr{font-size:16px;white-space:nowrap}
+.as-card .pr small{font-size:14.5px;margin-left:2px}
+.as-card .pr small.sup{vertical-align:2px}
+.as-card .pr small.w{font-size:15px;margin-left:3.5px}
+.as-card .vl{font-size:16.2px;font-weight:700;white-space:nowrap}
+.as-card .vl small{font-size:15px;font-weight:400;margin-left:1px}
+.as-card .r4{justify-content:flex-end;font-size:15.3px;white-space:nowrap;margin-top:-1px}
+.as-none{padding:24px 0;text-align:center;color:var(--sub);font-size:14px}
+
+/* ---- 詳しい中身のシート ---- */
+/* 低い画面では上の題「資産一覧」の下から出す(入りきらない分は中身が縦に動く) */
+.as-sheet{height:599.5px;max-height:calc(100% - var(--top) - 44px);box-shadow:0 -1px 3px rgba(0,0,0,.1)}
+.as .sheet-grip{height:22px}
+.as .sheet-grip::before{width:33px;height:3px;background:#8e8e8e}
+/* シートを出している間は、参考画像どおり後ろの一覧が少し上にずれる */
+.as:has(.as-sheet) .as-head,.as:has(.as-sheet) .as-body{transform:translateY(-4.5px)}
+.as-sh-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;padding:6.5px 16px 36px}
+.as-sh-body>*{flex:none}
+.as-sh-body::-webkit-scrollbar{display:none}
+.as-sh-tags{display:flex;align-items:center;margin-right:-1px}
+.as-sh-tags .pill{height:24.5px;padding:0 6px 0 7px;font-size:13.4px;border-radius:12px;background:#e8e8e8;color:#333}
+.as-sh-tags .cd{margin-left:6px;font-size:13px;color:#333}
+.as-sh-tags .bk{margin-left:auto}
+.as-sh-tags .bk+.pill{margin-left:2px}
+.as-sh-name{margin-top:7px;font-size:19px;font-weight:700;line-height:26px;letter-spacing:.01em}
+.as-sh-links{display:flex;flex-wrap:wrap;gap:8px 7.75px;margin:10.5px 0 0 .5px}
+.as-ext{display:inline-flex;align-items:center;gap:2.5px;height:30.5px;padding:0 4.5px 0 7.5px;border:1px solid #dedede;border-radius:7px;background:#fff;font-size:13.3px;font-weight:700;white-space:nowrap;box-shadow:0 1px 1px rgba(0,0,0,.07)}
+.as-ext .ic{width:18px;height:18px}
+.as-ext+.as-ext{gap:1px}
+/* 狭い画面では、外部リンクの2つのボタンが1行に入るよう文字を少し小さく */
+@media (max-width:350px){.as-ext{font-size:12px;padding:0 4px 0 6.5px}}
+.as-sh-hd{display:flex;align-items:center;justify-content:space-between;margin-top:16.5px;height:20px}
+.as-sh-hd h3{font-size:13.5px;font-weight:700}
+.as-sh-hd .tm{font-size:12.5px;letter-spacing:.5px;margin-right:-.5px;color:#808080}
+.as-sh-price{position:relative;margin-top:4.5px;height:81.5px;border-radius:9px;background:#f2f2f2}
+.as-chart{position:absolute;left:10px;top:12px}
+.as-sh-price .pv{position:absolute;right:10.5px;top:17px;text-align:right;white-space:nowrap}
+.as-sh-price .pv b{display:block;font-size:17px;font-weight:700;line-height:24px;color:#111}
+.as-sh-price .pv>span{display:block;font-size:15px;line-height:24px;margin-right:.5px}
+.as-sh-price .pv b .w{margin-left:3px}
+.as-sh-rt{display:flex;align-items:center;gap:4px;margin-top:16px;height:20px;font-size:13.4px;font-weight:700}
+.as-rt-info{display:flex;color:#333}
+.as-rt-info .ic{width:16px;height:16px}
+.as-sh-rows{margin:0 -1px 0 0}
+.as-sh-rows div{display:flex;align-items:center;justify-content:space-between;height:39.6px;border-bottom:1px solid #e6e6e6}
+.as-sh-rows div:last-child{border-bottom:0}
+.as-sh-rows dt{font-size:13.4px;color:#333;padding:1px 0 0 .5px}
+.as-sh-rows dd{margin:0;font-size:16.5px;color:#1a1a1a;white-space:nowrap}
+.as-sh-rows dd small{font-size:16.5px;margin-left:2px}
+.as-sh-rows dd small.w{margin-left:3.5px}
+.as-sh-btns{display:grid;grid-template-columns:1fr 1fr;gap:15.5px;margin-top:auto;padding-top:16px}
+.as-sh-btns .btn{height:47px;font-size:15px;padding-bottom:3px;box-shadow:0 1px 1px rgba(0,0,0,.07)}
+.as-sh-btns .btn-white{border-color:#dcdcdc}
+
+/* 値上がり=赤、値下がり=青 の文字 */
+.as .up{color:var(--up)}
+.as .dn{color:#1d5fc9}
+
+/* シートを閉じるときに下げる */
+.as .sheet.out{transform:translateY(100%);transition:transform .18s ease-in}
+.as .sheet-dim.out{opacity:0;transition:opacity .18s ease-in}
+
+/* ---- 絞り込み・並び替えを選ぶシート ---- */
+.as-pick{z-index:41}
+.as-pick-dim{z-index:40}
+.as-pick-hd{padding:2px 16px 10px;font-size:15px;font-weight:700}
+.as-pick-list{border-top:1px solid #ececec}
+.as-pick-list button{display:flex;align-items:center;justify-content:space-between;width:100%;height:48px;padding:0 16px;font-size:15px;border-bottom:1px solid #ececec;text-align:left}
+.as-pick-list button.on{color:var(--red);font-weight:700}
+.as-check{width:22px;height:22px}
+.as-pick-ft{padding:16px 16px calc(var(--bot) + 6px)}

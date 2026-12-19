@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 60 60" width="60" height="60">
+  <!-- ABC LIFE PLAN の丸いロゴ(公開用・架空の名前)(ホームの連携サービスのタイル用)。色とりどりの円弧の輪の中に文字 -->
+  <!-- 輪の外の白いふちと、輪の内側のうすい地 -->
+  <circle r="27.4" fill="none" stroke="#fbfcfe" stroke-width="1.4"/>
+  <circle r="18" fill="#f6f7fa"/>
+  <g fill="none" stroke-width="9">
+    <path d="M-9.51 -20.39A22.5 22.5 0 0 1 0.00 -22.50" stroke="#f2bbd0"/>
+    <path d="M0.00 -22.50A22.5 22.5 0 0 1 19.08 -11.92" stroke="#c3e2a5"/>
+    <path d="M19.08 -11.92A22.5 22.5 0 0 1 -9.51 20.39" stroke="#f6cd76"/>
+    <path d="M-9.51 20.39A22.5 22.5 0 0 1 -20.86 8.43" stroke="#cdeefa"/>
+    <path d="M-20.86 8.43A22.5 22.5 0 0 1 -9.51 -20.39" stroke="#cfa6d6"/>
+  </g>
+  <!-- 文字(頭文字だけ濃く。輪の左に重なるので白いふちを付ける) -->
+  <g font-family="'Arial Rounded MT Bold','Varela Round','Nunito','Hiragino Maru Gothic ProN',Arial,sans-serif" font-weight="700" font-size="12" letter-spacing=".4" stroke="#fff" stroke-width="2" stroke-linejoin="round" paint-order="stroke">
+    <text x="-22.3" y="-8" fill="#505055"><tspan fill="#222227">A</tspan>BC</text>
+    <text x="-22.3" y="4.5" fill="#505055"><tspan fill="#222227">L</tspan>IFE</text>
+    <text x="-22.3" y="16" fill="#505055"><tspan fill="#222227">P</tspan>LAN</text>
+  </g>
+</svg>

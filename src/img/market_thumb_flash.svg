@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+<!-- マーケット動画のサムネイル「マーケット フラッシュ」: 青い地に電光掲示板のマス目を斜めから見た絵。右上は明るく、左下は青緑 -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4658b2"/><stop offset=".35" stop-color="#6576bf"/><stop offset=".65" stop-color="#8aa8c8"/><stop offset=".85" stop-color="#c2dfe0"/><stop offset="1" stop-color="#d2eee2"/></linearGradient>
+<linearGradient id="mint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bfe6dc"/><stop offset=".45" stop-color="#a9d2df" stop-opacity=".9"/><stop offset="1" stop-color="#9cbfe0" stop-opacity="0"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6eeff" stop-opacity=".75"/><stop offset=".6" stop-color="#e6eeff" stop-opacity=".45"/><stop offset="1" stop-color="#e6eeff" stop-opacity="0"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8384e" stop-opacity=".95"/><stop offset=".7" stop-color="#c8384e" stop-opacity=".7"/><stop offset="1" stop-color="#c8384e" stop-opacity="0"/></linearGradient>
+<linearGradient id="wh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow" cx="290" cy="40" r="140" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="sh" x="-5%" y="-20%" width="110%" height="140%"><feDropShadow dx="1.5" dy="2" stdDeviation="1.3" flood-color="#0a0a20" flood-opacity=".8"/></filter>
+<filter id="b2" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1"/></filter>
+</defs>
+<rect width="320" height="180" fill="url(#bg)"/>
+<rect width="320" height="180" fill="url(#glow)"/>
+<!-- 左下の青緑 -->
+<path d="M0 96 C60 102 120 112 190 124 L240 180 L0 180 Z" fill="url(#mint)" filter="url(#b2)"/>
+<!-- 真ん中の明るい帯 -->
+<path d="M0 100 C80 92 170 104 320 88 L320 118 C200 128 90 116 0 126 Z" fill="url(#band)" filter="url(#b2)"/>
+<!-- 右下の濃い青のうねり -->
+<path d="M150 180 C190 150 250 136 320 140 L320 180 Z" fill="#4d5a9e" opacity=".75" filter="url(#b2)"/>
+<!-- 斜めの光の筋 -->
+<path d="M120 180 L300 0 L330 0 L150 180 Z" fill="#fff" opacity=".12"/>
+<path d="M180 180 L320 40 M196 180 L320 56" stroke="#fff" stroke-width="1" opacity=".3"/>
+<!-- 電光掲示板のマス目(斜めの格子) -->
+<g fill="#f4fbff" filter="url(#soft)" transform="skewX(-22) translate(40 0)">
+<rect x="-12.6" y="3.7" width="9.2" height="15.0" rx="2" opacity="0.39"/>
+<rect x="-13.7" y="67.5" width="10.3" height="14.0" rx="2" opacity="0.44"/>
+<rect x="-4.4" y="46.9" width="10.0" height="14.0" rx="2" opacity="0.46"/>
+<rect x="2.9" y="25.7" width="12.9" height="12.4" rx="2" opacity="0.43"/>
+<rect x="12.0" y="3.0" width="9.2" height="14.3" rx="2" opacity="0.53"/>
+<rect x="-11.7" y="131.0" width="10.9" height="14.3" rx="2" opacity="0.32"/>
+<rect x="-3.0" y="109.4" width="12.3" height="13.0" rx="2" opacity="0.42"/>
+<rect x="3.9" y="86.6" width="9.7" height="12.4" rx="2" opacity="0.32"/>
+<rect x="11.7" y="65.9" width="10.6" height="15.0" rx="2" opacity="0.32"/>
+<rect x="22.2" y="46.1" width="12.3" height="15.0" rx="2" opacity="0.38"/>
+<rect x="30.7" y="24.6" width="12.8" height="12.5" rx="2" opacity="0.35"/>
+<rect x="38.0" y="3.2" width="11.4" height="12.9" rx="2" opacity="0.30"/>
+<rect x="-3.8" y="171.6" width="12.8" height="14.4" rx="2" opacity="0.45"/>
+<rect x="3.2" y="151.5" width="12.6" height="14.7" rx="2" opacity="0.56"/>
+<rect x="12.7" y="129.7" width="9.4" height="14.2" rx="2" opacity="0.32"/>
+<rect x="29.5" y="87.0" width="9.2" height="12.0" rx="2" opacity="0.35"/>
+<rect x="48.1" y="44.6" width="11.5" height="12.5" rx="2" opacity="0.38"/>
+<rect x="54.4" y="24.6" width="12.4" height="15.5" rx="2" opacity="0.44"/>
+<rect x="62.8" y="2.8" width="10.4" height="12.9" rx="2" opacity="0.55"/>
+<rect x="37.9" y="130.1" width="11.2" height="12.1" rx="2" opacity="0.46"/>
+<rect x="48.1" y="110.1" width="10.0" height="13.3" rx="2" opacity="0.35"/>
+<rect x="56.8" y="88.1" width="10.3" height="12.8" rx="2" opacity="0.54"/>
+<rect x="65.4" y="68.1" width="12.3" height="14.6" rx="2" opacity="0.37"/>
+<rect x="71.6" y="45.6" width="9.1" height="13.0" rx="2" opacity="0.38"/>
+<rect x="81.3" y="26.4" width="12.7" height="15.5" rx="2" opacity="0.59"/>
+<rect x="89.2" y="3.2" width="9.8" height="12.7" rx="2" opacity="0.49"/>
+<rect x="47.9" y="173.0" width="11.6" height="14.8" rx="2" opacity="0.33"/>
+<rect x="57.3" y="152.2" width="12.0" height="13.7" rx="2" opacity="0.35"/>
+<rect x="65.9" y="129.5" width="12.9" height="13.4" rx="2" opacity="0.42"/>
+<rect x="72.5" y="109.7" width="9.5" height="12.5" rx="2" opacity="0.57"/>
+<rect x="83.0" y="86.9" width="12.9" height="14.3" rx="2" opacity="0.41"/>
+<rect x="89.0" y="65.9" width="12.9" height="14.3" rx="2" opacity="0.46"/>
+<rect x="100.1" y="45.8" width="12.3" height="12.7" rx="2" opacity="0.38"/>
+<rect x="107.8" y="24.2" width="10.0" height="13.5" rx="2" opacity="0.34"/>
+<rect x="115.9" y="3.6" width="11.3" height="15.2" rx="2" opacity="0.43"/>
+<rect x="74.1" y="172.0" width="11.1" height="12.1" rx="2" opacity="0.43"/>
+<rect x="83.4" y="149.5" width="9.7" height="13.7" rx="2" opacity="0.52"/>
+<rect x="91.1" y="129.5" width="11.2" height="14.7" rx="2" opacity="0.33"/>
+<rect x="98.8" y="108.2" width="12.1" height="13.8" rx="2" opacity="0.47"/>
+<rect x="107.8" y="89.2" width="11.5" height="13.8" rx="2" opacity="0.45"/>
+<rect x="116.6" y="66.9" width="10.9" height="15.3" rx="2" opacity="0.51"/>
+<rect x="124.3" y="47.3" width="11.2" height="15.3" rx="2" opacity="0.55"/>
+<rect x="99.2" y="170.7" width="9.3" height="14.3" rx="2" opacity="0.54"/>
+<rect x="109.1" y="150.0" width="11.6" height="12.5" rx="2" opacity="0.56"/>
+<rect x="118.4" y="129.2" width="10.6" height="13.7" rx="2" opacity="0.60"/>
+<rect x="125.3" y="108.0" width="11.1" height="13.2" rx="2" opacity="0.36"/>
+<rect x="132.6" y="88.7" width="11.2" height="13.5" rx="2" opacity="0.31"/>
+<rect x="142.5" y="67.4" width="9.3" height="15.4" rx="2" opacity="0.54"/>
+<rect x="150.3" y="44.8" width="9.2" height="14.7" rx="2" opacity="0.38"/>
+<rect x="169.0" y="5.2" width="10.0" height="12.5" rx="2" opacity="0.58"/>
+<rect x="124.8" y="172.6" width="9.2" height="14.4" rx="2" opacity="0.43"/>
+<rect x="143.9" y="130.4" width="9.3" height="15.0" rx="2" opacity="0.32"/>
+<rect x="151.0" y="108.9" width="11.2" height="15.2" rx="2" opacity="0.38"/>
+<rect x="167.3" y="66.2" width="9.6" height="12.2" rx="2" opacity="0.36"/>
+<rect x="177.8" y="45.4" width="10.2" height="13.8" rx="2" opacity="0.35"/>
+<rect x="184.8" y="23.6" width="9.1" height="14.6" rx="2" opacity="0.47"/>
+<rect x="195.3" y="3.9" width="9.4" height="14.9" rx="2" opacity="0.43"/>
+<rect x="151.7" y="173.0" width="11.0" height="14.4" rx="2" opacity="0.59"/>
+<rect x="161.1" y="152.0" width="11.5" height="13.4" rx="2" opacity="0.40"/>
+<rect x="193.5" y="66.3" width="9.3" height="14.9" rx="2" opacity="0.56"/>
+<rect x="202.2" y="45.3" width="10.2" height="13.6" rx="2" opacity="0.35"/>
+<rect x="212.9" y="24.3" width="12.9" height="13.9" rx="2" opacity="0.37"/>
+<rect x="219.6" y="3.4" width="9.0" height="13.3" rx="2" opacity="0.44"/>
+<rect x="178.0" y="171.1" width="9.0" height="12.9" rx="2" opacity="0.33"/>
+<rect x="185.1" y="149.6" width="10.2" height="12.8" rx="2" opacity="0.48"/>
+<rect x="195.5" y="130.8" width="11.9" height="15.1" rx="2" opacity="0.42"/>
+<rect x="202.4" y="110.5" width="11.9" height="14.3" rx="2" opacity="0.31"/>
+<rect x="212.4" y="89.2" width="11.9" height="14.8" rx="2" opacity="0.34"/>
+<rect x="221.5" y="67.0" width="12.2" height="14.9" rx="2" opacity="0.48"/>
+<rect x="229.6" y="46.5" width="9.9" height="12.1" rx="2" opacity="0.34"/>
+<rect x="238.5" y="23.8" width="11.2" height="14.2" rx="2" opacity="0.49"/>
+<rect x="244.5" y="4.0" width="12.2" height="14.6" rx="2" opacity="0.45"/>
+<rect x="202.7" y="172.5" width="11.9" height="12.9" rx="2" opacity="0.32"/>
+<rect x="211.6" y="151.7" width="12.0" height="15.4" rx="2" opacity="0.45"/>
+<rect x="221.6" y="129.9" width="12.1" height="14.2" rx="2" opacity="0.49"/>
+<rect x="245.9" y="67.7" width="11.3" height="12.0" rx="2" opacity="0.32"/>
+<rect x="255.6" y="46.5" width="11.7" height="13.0" rx="2" opacity="0.45"/>
+<rect x="262.4" y="24.9" width="12.6" height="12.7" rx="2" opacity="0.59"/>
+<rect x="271.9" y="2.6" width="12.3" height="15.4" rx="2" opacity="0.43"/>
+<rect x="231.3" y="171.1" width="9.8" height="14.0" rx="2" opacity="0.34"/>
+<rect x="237.4" y="152.4" width="12.3" height="13.8" rx="2" opacity="0.57"/>
+<rect x="248.2" y="129.2" width="10.9" height="12.1" rx="2" opacity="0.30"/>
+<rect x="254.9" y="108.9" width="9.6" height="13.2" rx="2" opacity="0.39"/>
+<rect x="264.8" y="86.5" width="12.4" height="12.4" rx="2" opacity="0.58"/>
+<rect x="271.9" y="68.2" width="10.5" height="13.4" rx="2" opacity="0.60"/>
+<rect x="280.8" y="45.6" width="10.1" height="12.2" rx="2" opacity="0.33"/>
+<rect x="290.8" y="24.4" width="10.0" height="12.9" rx="2" opacity="0.45"/>
+<rect x="299.4" y="3.6" width="12.5" height="14.8" rx="2" opacity="0.49"/>
+<rect x="256.1" y="173.3" width="11.9" height="12.2" rx="2" opacity="0.52"/>
+<rect x="264.9" y="151.8" width="10.1" height="12.2" rx="2" opacity="0.58"/>
+<rect x="280.9" y="108.5" width="12.0" height="15.4" rx="2" opacity="0.38"/>
+<rect x="290.2" y="87.4" width="10.6" height="12.6" rx="2" opacity="0.35"/>
+<rect x="298.5" y="68.2" width="9.9" height="15.2" rx="2" opacity="0.60"/>
+<rect x="306.1" y="44.9" width="9.4" height="13.2" rx="2" opacity="0.33"/>
+<rect x="315.7" y="24.3" width="12.5" height="14.6" rx="2" opacity="0.42"/>
+<rect x="281.3" y="170.7" width="12.9" height="12.4" rx="2" opacity="0.45"/>
+<rect x="289.6" y="152.1" width="10.1" height="12.9" rx="2" opacity="0.42"/>
+<rect x="300.0" y="131.4" width="12.5" height="12.1" rx="2" opacity="0.31"/>
+<rect x="307.4" y="110.2" width="11.3" height="12.0" rx="2" opacity="0.42"/>
+<rect x="317.1" y="89.0" width="12.9" height="12.9" rx="2" opacity="0.33"/>
+<rect x="309.3" y="171.2" width="11.6" height="13.1" rx="2" opacity="0.34"/>
+<rect x="317.1" y="151.4" width="9.4" height="12.2" rx="2" opacity="0.46"/>
+</g>
+<rect x="0" y="74" width="210" height="2.4" fill="url(#red)"/>
+<rect x="60" y="84" width="210" height="1.4" fill="url(#wh)"/>
+<rect x="90" y="90" width="170" height="1" fill="url(#wh)"/>
+<g filter="url(#sh)">
+<text x="68.3" y="69" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic UI','Meiryo',sans-serif" font-size="31" font-weight="900" fill="#fff" stroke="#1c1c30" stroke-width="3.6" stroke-linejoin="round" paint-order="stroke" textLength="133" lengthAdjust="spacingAndGlyphs" transform="skewX(-6)">マーケット</text>
+<text x="136.4" y="108" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic UI','Meiryo',sans-serif" font-size="31" font-weight="900" fill="#fff" stroke="#1c1c30" stroke-width="3.6" stroke-linejoin="round" paint-order="stroke" textLength="136" lengthAdjust="spacingAndGlyphs" transform="skewX(-6)">フラッシュ</text>
+</g>
+</svg>

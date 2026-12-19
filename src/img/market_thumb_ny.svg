@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+<!-- マーケット動画のサムネイル「NYマーケット」: 証券取引所を下から斜めに見上げた写真風(左にガラスのビル、上に三角の彫刻、前に大きな星条旗) -->
+<defs>
+<linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4b8ba"/><stop offset="1" stop-color="#7a7f82"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#eef4f6"/><stop offset=".45" stop-color="#b4c1c5"/><stop offset="1" stop-color="#58646a"/></linearGradient>
+<linearGradient id="frz" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c7c6c"/><stop offset=".6" stop-color="#6a695a"/><stop offset="1" stop-color="#5a594c"/></linearGradient>
+<linearGradient id="por" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c4044"/><stop offset="1" stop-color="#5a5f63"/></linearGradient>
+<linearGradient id="fold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".42" stop-color="#000" stop-opacity=".18"/><stop offset=".62" stop-color="#fff" stop-opacity=".1"/><stop offset=".85" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+<linearGradient id="fdk" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3283c" stop-opacity=".9"/><stop offset="1" stop-color="#e3283c" stop-opacity=".55"/></linearGradient>
+<!-- ガラスのビルの窓(少し傾いた格子) -->
+<pattern id="win" width="7" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-10) skewX(-8)"><rect width="7" height="6.5" fill="#56636a" opacity=".3"/><rect x="1.1" y="1.1" width="4.8" height="4.3" fill="#f2f7f8" opacity=".45"/></pattern>
+<!-- 星条旗の星 -->
+<pattern id="star" width="5.6" height="5" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.4" r=".85" fill="#e8ebf2"/><circle cx="4.4" cy="3.9" r=".85" fill="#e8ebf2"/></pattern>
+<clipPath id="band"><path d="M64 52 L158 0 L262 0 L262 13 L70 62 Z"/></clipPath>
+<filter id="soft" x="0" y="0" width="100%" height="100%"><feGaussianBlur stdDeviation=".55"/></filter>
+<filter id="bl" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.1"/></filter>
+<filter id="sh" x="-5%" y="-20%" width="110%" height="140%"><feDropShadow dx="1.2" dy="1.6" stdDeviation="1.2" flood-color="#000" flood-opacity=".75"/></filter>
+</defs>
+
+<g filter="url(#soft)">
+<!-- 地(石の壁) -->
+<rect width="320" height="180" fill="url(#stone)"/>
+
+<!-- 右のビル(明るい石の壁と暗い窓) -->
+<rect x="236" y="0" width="84" height="180" fill="#b4b8b5"/>
+<path d="M248 0V180M262 0V180M276 0V180" stroke="#9a9fa0" stroke-width="1.2" opacity=".6"/>
+<g fill="#33373a"><rect x="295" y="14" width="15" height="20"/><rect x="297" y="46" width="15" height="21"/><rect x="298" y="80" width="15" height="21"/><rect x="299" y="116" width="15" height="21"/><rect x="300" y="152" width="15" height="22"/><rect x="316" y="6" width="4" height="174" opacity=".5"/></g>
+
+<!-- 柱の奥の暗い所 -->
+<path d="M70 62 L236 19 L236 180 L70 180 Z" fill="url(#por)"/>
+<!-- 三角の彫刻の帯(斜め) -->
+<path d="M64 52 L158 0 L262 0 L262 13 L70 62 Z" fill="url(#frz)"/>
+<g clip-path="url(#band)" filter="url(#bl)" fill="#34352c" opacity=".75">
+<ellipse cx="96" cy="45" rx="4" ry="7"/><ellipse cx="108" cy="40" rx="5" ry="8"/><ellipse cx="121" cy="36" rx="3.5" ry="9"/><ellipse cx="133" cy="31" rx="5" ry="7"/><ellipse cx="146" cy="27" rx="4" ry="9"/><ellipse cx="158" cy="22" rx="5.5" ry="8"/><ellipse cx="171" cy="19" rx="4" ry="9"/><ellipse cx="183" cy="15" rx="5" ry="8"/><ellipse cx="196" cy="11" rx="4" ry="9"/><ellipse cx="209" cy="8" rx="5.5" ry="7"/><ellipse cx="222" cy="5" rx="4" ry="8"/><ellipse cx="236" cy="3" rx="5" ry="7"/><ellipse cx="249" cy="1" rx="4" ry="7"/>
+<ellipse cx="140" cy="13" rx="4" ry="6"/><ellipse cx="164" cy="6" rx="5" ry="5"/><ellipse cx="189" cy="2" rx="4" ry="5"/>
+</g>
+<!-- 彫刻の上の斜めの縁と、下の軒(明るい帯) -->
+<path d="M62 50 L156 0 L163 0 L66 54 Z" fill="#c9ccc6" opacity=".8"/>
+<path d="M69 61 L262 12 L262 18 L71 67 Z" fill="#b9bcb6"/>
+
+<!-- 左のガラスのビル -->
+<path d="M0 0 L72 0 L48 180 L0 180 Z" fill="url(#gl)"/>
+<path d="M0 0 L72 0 L48 180 L0 180 Z" fill="url(#win)"/>
+<g stroke="#fff" stroke-width="5" opacity=".18"><path d="M-10 120 L70 20"/><path d="M-10 170 L66 70"/></g>
+<!-- 左下の石の柱 -->
+<linearGradient id="pil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3a7a4"/><stop offset="1" stop-color="#6a6f6d"/></linearGradient>
+<path d="M42 72 L80 66 L80 180 L36 180 Z" fill="url(#pil)"/>
+<g fill="#4a4e4f" opacity=".7"><rect x="54" y="118" width="4" height="9"/><rect x="55" y="136" width="4" height="9"/><rect x="56" y="154" width="4" height="9"/><rect x="64" y="128" width="3" height="8"/><rect x="65" y="146" width="3" height="8"/></g>
+
+<!-- 大きな星条旗(右上がりの斜めの縞) -->
+<g transform="translate(80 96) skewY(-11)">
+<rect width="136" height="90" fill="#e6e2e2"/>
+<g fill="#b8283c"><rect y="0" width="136" height="6.5"/><rect y="13" width="136" height="6.5"/><rect y="26" width="136" height="6.5"/><rect y="39" width="136" height="6.5"/><rect y="52" width="136" height="6.5"/><rect y="65" width="136" height="6.5"/><rect y="78" width="136" height="6.5"/></g>
+<rect width="44" height="45.5" fill="#2f3d6b"/>
+<rect width="44" height="45.5" fill="url(#star)" opacity=".85"/>
+<rect width="136" height="90" fill="url(#fold)"/>
+<rect width="136" height="90" fill="url(#fdk)"/>
+</g>
+<!-- 旗の右の暗い柱 -->
+<rect x="215" y="36" width="21" height="144" fill="#2a2a2b"/>
+
+<!-- 写真の暗さ -->
+<rect width="320" height="180" fill="#000" opacity=".18"/>
+</g>
+
+<!-- 赤い線(番組の飾り) -->
+<rect x="0" y="60" width="206" height="2.2" fill="url(#red)"/>
+<rect x="206" y="108" width="100" height="2" fill="url(#red)" opacity=".85"/>
+
+<!-- 題名 -->
+<g filter="url(#sh)"><text x="42.5" y="93" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic UI','Meiryo',sans-serif" font-size="43" font-weight="900" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round" paint-order="stroke" textLength="270" lengthAdjust="spacingAndGlyphs" transform="skewX(-10)">NYマーケット</text></g>
+</svg>

@@ -1,0 +1,105 @@
+/* base.css — 共通の土台：色・文字の決まり、画面の外枠、下のタブ、よく使う部品
+   大きさは iPhone の幅 375px を基準にしている(参考画像は 375×812 の画面を約 0.82 倍に縮めたもの) */
+:root{
+  --font:"Hiragino Sans","Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+  --red:#d7330b;        /* 主ボタン・選択中のタブ・進み具合のバー */
+  --up:#d01c3c;         /* 値上がり・評価益の文字 */
+  --up-line:#e0324f;    /* 値上がりの折れ線 */
+  --down-line:#2f6fd6;  /* 値下がりの折れ線 */
+  --ink:#1a1a1a;        /* 本文 */
+  --ink2:#333333;       /* 少し弱い本文 */
+  --sub:#666666;        /* 補足の文字 */
+  --mute:#8a8a8a;       /* 選ばれていないタブ・アイコン */
+  --line:#e3e3e3;       /* 区切り線 */
+  --bg:#f2f2f2;         /* 画面の地 */
+  --card:#ffffff;
+  --pill:#ececec;       /* 「国内株式」などの小さな札(白地の上) */
+  --link:#1a43c8;
+  --green:#00b328;      /* 連携中 */
+  --g-red:linear-gradient(90deg,#ec8494 0%,#f2b8c0 100%);
+  --g-blue:linear-gradient(90deg,#82b3eb 0%,#b6d4f4 100%);
+  --top:44px;           /* 画面上のステータスバーの高さ */
+  --bot:34px;           /* 画面下のホームバーの高さ */
+  --nav:52px;           /* 下のタブの高さ(ホームバーを除く) */
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{background:#d9dcdf;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+.num{font-variant-numeric:tabular-nums}
+.up{color:var(--up)}
+.ic{display:inline-block;width:24px;height:24px;flex:none}
+
+/* ---- 画面の外枠 ----
+   スマホでは画面いっぱい。PCでは中央に iPhone 風の枠で表示する */
+#app{position:relative;width:100%;height:100dvh;margin:0 auto;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+@media (min-width:520px) and (min-height:700px){
+  body{display:flex;align-items:center;justify-content:center;min-height:100dvh}
+  #app{width:375px;height:812px;max-height:calc(100dvh - 32px);border-radius:52px;box-shadow:0 0 0 10px #fff,0 0 0 11px #d6d6d6,0 24px 60px rgba(0,0,0,.25)}
+}
+#view{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
+/* 上の切り欠きと下のホームバー(枠の一部として描く。スマホ本体で開いたときは本体のものがあるので出さない) */
+.dev-notch,.dev-bar{display:none}
+.shot .dev-notch,.shot .dev-bar{display:block}
+@media (min-width:520px) and (min-height:700px){.dev-notch,.dev-bar{display:block}}
+.dev-notch{position:absolute;top:0;left:50%;width:150px;height:30px;transform:translateX(-50%);background:#fff;border-radius:0 0 20px 20px;z-index:50;pointer-events:none;box-shadow:0 1px 0 #e6e6e6}
+.dev-bar{position:absolute;bottom:8px;left:50%;width:134px;height:5px;transform:translateX(-50%);background:#111;border-radius:3px;z-index:60;pointer-events:none}
+
+/* ---- 画面の中の並び ----
+   .scr …… 1画面。上から .scr-head(固定) .scr-body(ここだけ縦に動く) .tabbar(固定) */
+.scr{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
+.scr-head{flex:none;padding-top:var(--top);background:#fff}
+.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scr-body::-webkit-scrollbar{display:none}
+.scr-body.pad-top{padding-top:var(--top)}
+/* 上に固定の部分がない画面では、縦に動かしたとき中身がステータスバー(切り欠き)の下にもぐらないよう、
+   その画面の地の色の帯を上に重ねる(main.js が .scr の頭に置き、色を合わせる) */
+.scr-status{position:absolute;top:0;left:0;right:0;height:var(--top);z-index:15;pointer-events:none}
+.scr-title{height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+
+/* ---- 下のタブ(ホーム/資産情報/マーケット/アカウント/お知らせ) ---- */
+.tabbar{flex:none;display:flex;background:#fff;height:calc(var(--nav) + var(--bot));padding-bottom:var(--bot);box-shadow:0 -1px 6px rgba(0,0,0,.06);position:relative;z-index:20}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5c5c5c;font-size:12.5px;letter-spacing:.01em;position:relative}
+.tabbar a .ic{width:22px;height:22px}
+.tabbar a.on{color:var(--red);font-weight:700}
+@media (max-width:350px){.tabbar a{font-size:11px;letter-spacing:-.02em}}  /* 幅320pxなどで「マーケット」「アカウント」がつながって見えないように */
+.tabbar .badge{position:absolute;top:4px;left:calc(50% + 4px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center}
+.tabbar .dot{position:absolute;top:6px;left:calc(50% + 6px);width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 1.5px #fff}
+
+/* ---- よく使う部品 ---- */
+.card{background:var(--card);border-radius:12px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:46px;border-radius:8px;font-size:15px;font-weight:700;letter-spacing:.04em}
+.btn-red{background:var(--red);color:#fff}
+.btn-white{background:#fff;color:var(--ink);border:1px solid #dcdcdc}
+.btn-sm{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px;border:1px solid #d6d6d6;border-radius:6px;background:#fff;font-size:13px;font-weight:700;color:var(--ink)}
+.pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;background:rgba(255,255,255,.78);font-size:12px;color:var(--ink);white-space:nowrap}
+.pill.gray{background:var(--pill)}
+.info{display:inline-flex;align-items:center;gap:3px;color:var(--sub);font-size:12px}
+.info .ic{width:14px;height:14px}
+
+/* 上のタブ(マーケット画面など。横にずらせる) */
+.toptabs{display:flex;overflow-x:auto;scrollbar-width:none;background:#fff;box-shadow:inset 0 -1px 0 #e3e3e3}
+.toptabs::-webkit-scrollbar{display:none}
+.toptabs a{flex:none;height:48px;display:flex;align-items:center;padding:2px 16px 0;font-size:15px;color:#555;white-space:nowrap;border-bottom:2px solid transparent}
+.toptabs a:first-child{padding-left:8px}
+.toptabs a.on{color:var(--red);font-weight:700;border-bottom-color:var(--red)}
+
+/* 値上がり=赤、値下がり=青 のグラデーションの帯カード */
+.gcard{border-radius:8px;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.gcard.red{background:var(--g-red)}
+.gcard.blue{background:var(--g-blue)}
+
+/* 下から出てくるシート */
+.sheet-dim{position:absolute;inset:0;background:rgba(0,0,0,.2);z-index:30;animation:dimIn .2s ease}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 200px);background:#fff;border-radius:16px 16px 0 0;z-index:31;display:flex;flex-direction:column;animation:sheetIn .25s ease}
+.sheet-grip{flex:none;height:22px;display:flex;align-items:center;justify-content:center}
+.sheet-grip::before{content:"";width:36px;height:4px;border-radius:2px;background:#b5b5b5}
+@keyframes dimIn{from{opacity:0}}
+@keyframes sheetIn{from{transform:translateY(40%);opacity:.4}}
+
+/* 画面右下などに一瞬出すお知らせ */
+.toast{position:absolute;left:50%;bottom:calc(var(--nav) + var(--bot) + 14px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:rgba(30,30,30,.9);color:#fff;font-size:13px;line-height:1.5;text-align:center;padding:9px 14px;border-radius:8px;z-index:90;animation:dimIn .2s ease}

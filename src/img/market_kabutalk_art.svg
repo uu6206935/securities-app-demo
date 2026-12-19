@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 38" width="70" height="38">
+<!-- 株chat の案内の右に薄く敷く絵: 脚の付いたボード、虫めがねの丸、座った人、机の上のPC(白っぽいシルエットがかすんで見える) -->
+<defs><filter id="haze" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".45"/></filter></defs>
+<g filter="url(#haze)">
+<!-- 脚の付いたボード -->
+<rect x="8" y="6.5" width="15" height="23" rx="1" fill="#fff" opacity=".7"/>
+<path d="M6.5 5.5 L24 4.2" stroke="#a9b4b8" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>
+<path d="M7 5.5 V32.5 M7 32 L4 37.5 M7.5 32 L11 37.5" stroke="#a9b4b8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".75"/>
+<!-- 虫めがねのような丸 -->
+<circle cx="26.5" cy="24" r="6.6" fill="#fff" opacity=".65"/>
+<path d="M31 29 L34.5 33.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".65"/>
+<!-- 座った人(頭だけ濃い灰色) -->
+<path d="M37.5 38 C37.5 29.5 40 25.2 43 25.2 S48.5 29.5 48.5 38 Z" fill="#fff" opacity=".72"/>
+<circle cx="43" cy="21.4" r="2.9" fill="#8d9aa0" opacity=".85"/>
+<!-- 机の上のPC -->
+<rect x="51" y="17.5" width="15" height="13.5" rx="1" fill="#fff" opacity=".75"/>
+<rect x="49" y="31" width="19.5" height="2.2" rx=".6" fill="#fff" opacity=".6"/>
+<path d="M51 33 V38 M66.5 33 V38" stroke="#fff" stroke-width="1.4" opacity=".55"/>
+</g>
+</svg>
