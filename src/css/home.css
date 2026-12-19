@@ -51,11 +51,11 @@
 .hm-links{padding:12.55px 15px 16.2px 14.5px}
 .hm-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6.6px}
 .hm-tile{position:relative;height:62.5px;border-radius:8px;background:#fff;border:1px solid #e3e3e3;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#111}
-/* ABC証券のロゴ(赤い帯に白い明朝) */
+/* 大和証券のロゴ(赤い帯に白い明朝) */
 .hm-dt{justify-content:flex-start}
 .hm-dt-logo{align-self:stretch;flex:none;height:20px;margin:-1px -1px 0;background:#f54317;color:#fff;font-family:"Hiragino Mincho ProN","Noto Serif JP","Yu Mincho","YuMincho",serif;font-size:12px;font-weight:700;line-height:20px;text-align:center;letter-spacing:.01em}
 .hm-dt-txt{flex:1;display:flex;align-items:center;justify-content:center;padding-bottom:3.5px;font-size:14px;font-weight:700;line-height:17.5px;text-align:center}
-/* ABC LIFE PLAN(灰色っぽいタイルに丸いロゴ) */
+/* DAIWA LIFE PLAN(灰色っぽいタイルに丸いロゴ) */
 .hm-lp{background:#f3f3f2}
 .hm-lp img{position:absolute;left:50%;top:50%;width:60px;height:60px;transform:translate(-50%,-50%)}
 /* サービス連携 */

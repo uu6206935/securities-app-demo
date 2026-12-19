@@ -6,7 +6,7 @@ import { tabbar, icon, fmt, signed, esc } from '../ui.js';
 import { ASSETS, DETAIL } from '../data.js';
 
 /* ---- この画面だけの状態 ---- */
-const KINDS = ['国内株式', '国内債券', '外国債券', '投資信託'];
+const KINDS = ['国内株式', '外国株式', '国内債券', '外国債券', '投資信託'];
 const SORTS = [['std', '標準'], ['value', '評価額の多い順'], ['pl', '損益の多い順']];
 let kind = '';          // 絞り込み('' はすべて)
 let sortBy = 'std';     // 並び替え
@@ -78,9 +78,9 @@ function page() {
 }
 
 /* ---- 詳しい中身(下から出るシート) ---- */
-/* 参考画像の 1234 の折れ線を写したもの(data.js の chart より細かい)。[折れ線の箱の中の x, 値] */
+/* 参考画像の 8601 の折れ線を写したもの(data.js の chart より細かい)。[折れ線の箱の中の x, 値] */
 const REF_LINE = {
-  '1234': { base: 1086.6, chart: [[13, 1082], [32.5, 1099.8], [40.5, 1096.3], [50, 1098], [62, 1104.5], [68.5, 1101.4], [76.5, 1104.8],
+  '8601': { base: 1086.6, chart: [[13, 1082], [32.5, 1099.8], [40.5, 1096.3], [50, 1098], [62, 1104.5], [68.5, 1101.4], [76.5, 1104.8],
     [84, 1101.5], [92.5, 1105], [101, 1101.4], [110, 1099.8], [119, 1098.6], [125, 1098.1], [133.5, 1098.1]] },
 };
 
@@ -100,7 +100,7 @@ function makeDetail(x) {
   const chart = [0];
   for (let i = 1; i < 13; i++) chart.push(chart[i - 1] + (rnd() - (up ? .32 : .68)) * 4);
   const cost = now / (1 + x.plPct / 100);
-  const qty = x.kind === '国内株式' ? ['保有数', x.qty, '株']
+  const qty = x.kind.endsWith('株式') ? ['保有数', x.qty, '株']
     : x.kind === '投資信託' ? ['保有口数', x.qty, '口'] : ['額面', x.qty, '円'];
   return {
     kind: x.kind, code: x.code, name: x.name, broker: x.broker, acct: x.main ? '主口座' : '',
@@ -159,7 +159,7 @@ const unit = (u, small) => {
 function sheet(d) {
   const t = tone(d.chg);
   const color = d.chg < 0 ? '#1d5fc9' : 'var(--up)';   // 折れ線は前日比の文字と同じ色にそろえる(参考画像も線と文字がほぼ同じ色)
-  const head = d.kind === '国内株式' ? '現在の株価' : d.kind === '投資信託' ? '現在の基準価額' : '現在の単価';
+  const head = d.kind.endsWith('株式') ? '現在の株価' : d.kind === '投資信託' ? '現在の基準価額' : '現在の単価';
   const rows = d.rows.map(([k, v, u]) => `<div><dt>${esc(k)}</dt><dd class="num">${esc(v)}${unit(u, true)}</dd></div>`).join('');
   return `<div class="sheet-dim as-dim" data-close></div>
     <div class="sheet as-sheet" role="dialog" aria-modal="true" aria-label="${esc(d.name)}の詳細">
@@ -170,7 +170,7 @@ function sheet(d) {
         <h2 class="as-sh-name">${esc(d.name)}</h2>
         <div class="as-sh-links">
           <button type="button" class="as-ext" data-toast="オンライントレード(外部サイト)を開きます">オンライントレード${icon('ext')}</button>
-          <button type="button" class="as-ext" data-toast="ABC LIFEPLAN(外部サイト)を開きます">ABC LIFEPLAN${icon('ext')}</button>
+          <button type="button" class="as-ext" data-toast="DAIWA LIFEPLAN(外部サイト)を開きます">DAIWA LIFEPLAN${icon('ext')}</button>
         </div>
         <div class="as-sh-hd"><h3>${head}</h3><span class="tm num">${esc(d.date)}</span></div>
         <div class="as-sh-price">

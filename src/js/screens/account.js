@@ -1,5 +1,5 @@
 /* account.js — アカウント(下のタブ「アカウント」)
-   #/account           名前と「設定一覧」ボタン、連携サービスのカード(ABC証券・ABCネクスト銀行・ABC LIFEPLAN)
+   #/account           名前と「設定一覧」ボタン、連携サービスのカード(大和証券・大和ネクスト銀行・DAIWA LIFEPLAN)
    #/account/settings  設定一覧
    カードの「編集」で並び替え、「解除」で連携の解除(どちらもこのモジュールの変数で覚える) */
 import { tabbar, icon, esc, toast } from '../ui.js';
@@ -31,8 +31,8 @@ const SVG = {
 };
 const svg = (name, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${SVG[name]}</svg>`;
 
-/* 参考画像で ABC LIFEPLAN のカードの下(下のタブに隠れる所)に見える、もう1つの枠(見本として補う) */
-const EXTRA = { 'ABC LIFEPLAN': ['ライフプランシミュレーション'] };
+/* 参考画像で DAIWA LIFEPLAN のカードの下(下のタブに隠れる所)に見える、もう1つの枠(見本として補う) */
+const EXTRA = { 'DAIWA LIFEPLAN': ['ライフプランシミュレーション'] };
 
 /* ---- 画面の中で覚えておくこと(ログアウトで消す) ---- */
 let off = {};        // 連携を解除したサービス名 → true
@@ -49,8 +49,8 @@ addEventListener('hashchange', e => { prevHash = new URL(e.oldURL).hash; });
 
 const items = s => order[s.name] || s.items;
 
-/* ⓘを押したときの一言(ABC LIFEPLAN は口座ではないので「サービス」。解除した後は連携していない旨) */
-const KIND = { 'ABC LIFEPLAN': 'サービス' };
+/* ⓘを押したときの一言(DAIWA LIFEPLAN は口座ではないので「サービス」。解除した後は連携していない旨) */
+const KIND = { 'DAIWA LIFEPLAN': 'サービス' };
 const infoMsg = s => off[s.name] ? `${s.name}とは連携していません` : `${s.name}の${KIND[s.name] || '口座情報'}と連携しています`;
 
 /* リンクの枠(角丸の細い枠の中に行が並ぶ)。並び替え中は、右のつまみを押したまま上下か、つまみで ↑↓キー */
@@ -259,7 +259,7 @@ function settingsPage() {
     <div class="scr-body ac-sbody">
       ${SETTINGS.map(([h, rows]) => `<h2 class="ac-sh">${h}</h2><ul class="card ac-group">${rows.map(setRow).join('')}</ul>`).join('')}
       <ul class="card ac-group"><li><button class="ac-row ac-logout" data-act="logout">ログアウト</button></li></ul>
-      <p class="ac-copy">UI習作(見本)</p>
+      <p class="ac-copy">非公式のUI再現モック(大和証券とは関係ありません)</p>
     </div>
     ${tabbar('account')}
   </section>`;

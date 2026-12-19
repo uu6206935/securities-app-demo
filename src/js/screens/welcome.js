@@ -60,13 +60,13 @@ function signup() {
       <h1>新規登録</h1>
     </div>
     <div class="scr-body">
-      <p class="wl-intro">A-Portのご利用には、ABC証券の口座と<br>アプリへの登録が必要です。</p>
+      <p class="wl-intro">D-Portのご利用には、大和証券の口座と<br>アプリへの登録が必要です。</p>
       <ol class="wl-steps">${STEPS.map(([t, d], i) => `<li>
         <span class="no num">${i + 1}</span>
         <div><b>${t}</b><p>${d.replaceAll('|', '<wbr>')}</p></div>
       </li>`).join('')}</ol>
       <div class="wl-acts">
-        <button type="button" class="btn btn-red" data-toast="${NOPE}">ABC証券の口座をお持ちの方</button>
+        <button type="button" class="btn btn-red" data-toast="${NOPE}">大和証券の口座をお持ちの方</button>
         <button type="button" class="btn btn-white" data-toast="${NOPE}">口座をお持ちでない方</button>
       </div>
       <p class="wl-sub wl-sub-out">登録がお済みの方は <a href="#/login">ログイン</a></p>

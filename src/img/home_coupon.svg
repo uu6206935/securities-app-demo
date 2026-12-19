@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 77" width="648" height="154">
-  <!-- ホームの「アプリ限定コンテンツ」のバナー「A-Port 利用者特典クーポン」。
+  <!-- ホームの「アプリ限定コンテンツ」のバナー「D-Port 利用者特典クーポン」。
        左右に写真風の絵(左=料理の並ぶ食卓、右=かごに入った贈り物)、中央は斜めに切り返した茶〜紺の帯に白い文字 -->
   <defs>
     <clipPath id="r"><rect width="324" height="77" rx="8"/></clipPath>
@@ -101,7 +101,7 @@
     <path d="M42 0H309L284.5 77H17Z" fill="url(#shade)"/>
     <!-- 文字 -->
     <g fill="#fff" text-anchor="middle" filter="url(#ts)" stroke="#2a2420" stroke-width=".7" paint-order="stroke" stroke-linejoin="round">
-      <text x="162.6" y="21.6" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic UI','Segoe UI',sans-serif" font-size="14.6" font-weight="700" textLength="59" lengthAdjust="spacing">A-Port</text>
+      <text x="162.6" y="21.6" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic UI','Segoe UI',sans-serif" font-size="14.6" font-weight="700" textLength="59" lengthAdjust="spacing">D-Port</text>
       <text x="161.6" y="48.6" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic UI','Meiryo',sans-serif" font-size="22" font-weight="800" textLength="226" lengthAdjust="spacing">利用者特典クーポン</text>
     </g>
     <!-- 「Special Coupon」(端末で形が変わらないよう、細い筆記体を線の形にしたもの) -->

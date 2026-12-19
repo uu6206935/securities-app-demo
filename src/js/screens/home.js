@@ -85,10 +85,10 @@ function linkCard() {
     <div class="hm-hd"><h2>連携サービス（簡単ログイン）</h2></div>
     <div class="hm-tiles">
       <button type="button" class="hm-tile hm-dt" data-toast="オンライントレードへ移動します(外部サイト)">
-        <span class="hm-dt-logo">ABC証券</span><span class="hm-dt-txt">オンライン<br>トレード</span>
+        <span class="hm-dt-logo">大和証券</span><span class="hm-dt-txt">オンライン<br>トレード</span>
       </button>
-      <button type="button" class="hm-tile hm-lp" data-toast="ABC LIFE PLANへ移動します(外部サイト)">
-        <img src="src/img/home_lifeplan.svg" width="60" height="60" alt="ABC LIFE PLAN">
+      <button type="button" class="hm-tile hm-lp" data-toast="DAIWA LIFE PLANへ移動します(外部サイト)">
+        <img src="src/img/home_lifeplan.svg" width="60" height="60" alt="DAIWA LIFE PLAN">
       </button>
       <a class="hm-tile hm-svc" href="#/account">${CHAIN}<span>サービス連携</span></a>
     </div>
@@ -100,7 +100,7 @@ function contentCard() {
   return `<section class="hm-card hm-app" aria-label="アプリ限定コンテンツ">
     <div class="hm-hd"><h2>アプリ限定コンテンツ</h2><button type="button" class="hm-ext" aria-label="アプリ限定コンテンツを開く(外部サイト)" data-toast="アプリ限定コンテンツを開きます(外部サイト)">${icon('ext')}</button></div>
     <button type="button" class="hm-banner" data-toast="利用者特典クーポンを開きます(外部サイト)">
-      <img src="src/img/home_coupon.svg" width="324" height="77" alt="A-Port 利用者特典クーポン Special Coupon">
+      <img src="src/img/home_coupon.svg" width="324" height="77" alt="D-Port 利用者特典クーポン Special Coupon">
     </button>
   </section>`;
 }

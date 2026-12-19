@@ -105,7 +105,7 @@
 .mk-vh .info{position:relative;top:1px;gap:0;font-size:13.75px;font-weight:500;color:#5f5f5f}
 .mk-vh .info .ic{width:18px;height:18px}
 
-/* 株chat の案内(水色の角丸。左下と右上に輪の飾り、右に薄い絵) */
+/* 株talk の案内(水色の角丸。左下と右上に輪の飾り、右に薄い絵) */
 .mk-ban{position:relative;display:flex;align-items:center;gap:23px;margin:12px 16.5px 0 17.5px;height:61.5px;padding:0 0 0 30px;border-radius:8px;overflow:hidden;
   background:
     url(../img/market_kabutalk_art.svg) right 34.5px bottom 0 / 70px 38px no-repeat,

@@ -1,7 +1,7 @@
 /* data.js — 画面に出す見本の数字と文言。参考画像に写っているものはそのまま写し、
    写っていないもの(ランキング・為替・ニュース・お知らせなど)は見本として作ったもの */
 
-export const USER = { name: '山田太郎' };
+export const USER = { name: '大和太郎' };
 
 /* ホーム */
 export const HOME = {
@@ -13,21 +13,21 @@ export const HOME = {
 export const ASSETS = {
   total: 86211622, pl: 11440051, plPct: 15.30,
   items: [
-    { id: '1234', kind: '国内株式', code: '1234', name: 'ABC証券グループ本社', broker: 'ABC証券', main: true,
+    { id: '8601', kind: '国内株式', code: '8601', name: '大和証券グループ本社', broker: '大和証券', main: true,
       price: '1,103円', qty: '10,000', value: 11030000, pl: 2800000, plPct: 34.02, tone: 'red' },
-    { id: 'a2', kind: '国内株式', code: '〇〇〇〇', name: '〇〇〇〇〇', broker: 'ABC証券', main: true,
+    { id: 'a2', kind: '外国株式', code: 'AAPL', name: 'アップル', broker: '大和証券', main: true,
       price: '202.64 米ドル', qty: '1,000,000', value: 24025646, pl: -192180, plPct: -0.79, tone: 'blue' },
-    { id: 'a3', kind: '国内債券', code: '', name: '〇〇〇〇〇', broker: 'ABC証券', main: true,
+    { id: 'a3', kind: '国内債券', code: '', name: '利付国債(10年) 第358回', broker: '大和証券', main: true,
       price: '96.05円', qty: '1,000,000', value: 48025000, pl: -1975000, plPct: -3.95, tone: 'blue' },
-    { id: 'a4', kind: '外国債券', code: '', name: '〇〇〇〇〇', broker: 'ABC証券', main: true,
+    { id: 'a4', kind: '外国債券', code: '', name: '米国国債 4.25% 2034/11/15', broker: '大和証券', main: true,
       price: '14,682.28円', qty: '1,000,000', value: 1468228, pl: 131012, plPct: 9.80, tone: 'red' },
-    { id: 'a5', kind: '投資信託', code: '', name: '〇〇〇〇〇', broker: 'ABC証券', main: true,
+    { id: 'a5', kind: '投資信託', code: '', name: 'iFree 8資産バランス', broker: '大和証券', main: true,
       price: '18,420円', qty: '500,000', value: 921000, pl: 76000, plPct: 8.99, tone: 'red' },
   ],
 };
 /* 資産をタップしたときの詳しい中身 */
 export const DETAIL = {
-  '1234': { kind: '国内株式', code: '1234', name: 'ABC証券グループ', broker: 'ABC証券', acct: '主口座',
+  '8601': { kind: '国内株式', code: '8601', name: '大和証券グループ', broker: '大和証券', acct: '主口座',
     date: '2/29 00:00', now: 1110.5, chg: 7.5, chgPct: 0.67,
     chart: [1082, 1093, 1091, 1094, 1102, 1098, 1104, 1099, 1105, 1100, 1097, 1096, 1096],
     rows: [['保有数', '10,000', '株'], ['取得単価', '823.00', '円'], ['取得金額', '8,230,000', '円'], ['評価金額', '11,105,000', '円']],
@@ -51,7 +51,7 @@ export const INDICES = [
 
 /* マーケット：ウォッチリスト */
 export const WATCH = [
-  { code: '1234', name: 'ABC証券グループ本社', market: '東証プライム', price: '1,110.5', chg: '+7.5(+0.67%)', tone: 'red', s: [0, 2, 1.6, 3, 4, 3.4, 4.6, 4, 4.4, 3.8] },
+  { code: '8601', name: '大和証券グループ本社', market: '東証プライム', price: '1,110.5', chg: '+7.5(+0.67%)', tone: 'red', s: [0, 2, 1.6, 3, 4, 3.4, 4.6, 4, 4.4, 3.8] },
   { code: '7203', name: 'トヨタ自動車', market: '東証プライム', price: '2,684.0', chg: '-21.5(-0.79%)', tone: 'blue', s: [4, 3.6, 3.8, 2.6, 2.8, 2, 1.4, 1.8, 1, 1.2] },
   { code: '6758', name: 'ソニーグループ', market: '東証プライム', price: '3,012.0', chg: '+44.0(+1.48%)', tone: 'red', s: [0, 1, .6, 1.8, 2.6, 2.2, 3.4, 3, 4.2, 4.6] },
   { code: '9432', name: '日本電信電話', market: '東証プライム', price: '151.8', chg: '-0.4(-0.26%)', tone: 'blue', s: [3, 3.4, 2.8, 3, 2.4, 2.6, 2, 2.4, 2.2, 2] },
@@ -93,7 +93,7 @@ export const NEWS = [
 ];
 
 /* マーケット：コンテンツ(マーケット動画) */
-export const VIDEO_TABS = ['マーケット情報', '週刊株式マーケット', 'ABCのマーケット解説', 'セミナー'];
+export const VIDEO_TABS = ['マーケット情報', '週刊株式マーケット', '大和のマーケット解説', 'セミナー'];
 export const VIDEOS = [
   { thumb: 'open', title: '4月9日(水)東京マーケット＜寄り付き＞', date: '2025/4/9 00:20', len: '00:19:21' },
   { thumb: 'ny', title: '4月9日(水)ニューヨークマーケット', date: '2025/4/8 23:17', len: '00:02:54' },
@@ -105,17 +105,17 @@ export const VIDEOS = [
 
 /* アカウント：連携サービス */
 export const LINKS = [
-  { name: 'ABC証券', state: '連携中', action: 'edit', items: ['オンライントレードホーム', 'ABCのNISA TOP', '口座情報-各種お手続き', 'つみたてサービス'] },
-  { name: 'ABCネクスト銀行', state: '連携中', action: null, items: ['ABCネクスト銀行'] },
-  { name: 'ABC LIFEPLAN', state: '連携中', action: 'unlink', items: ['ABC LIFEPLAN'] },
+  { name: '大和証券', state: '連携中', action: 'edit', items: ['オンライントレードホーム', 'ダイワのNISA TOP', '口座情報-各種お手続き', 'つみたてサービス'] },
+  { name: '大和ネクスト銀行', state: '連携中', action: null, items: ['大和ネクスト銀行'] },
+  { name: 'DAIWA LIFEPLAN', state: '連携中', action: 'unlink', items: ['DAIWA LIFEPLAN'] },
 ];
 
 /* お知らせ */
 export const NOTICES = [
   { id: 1, unread: true, cat: '重要', date: '2025/4/30', title: '【重要】ゴールデンウィーク期間中のサービス停止について' },
-  { id: 2, unread: true, cat: 'キャンペーン', date: '2025/4/28', title: 'A-Port利用者特典クーポンを配信しました' },
+  { id: 2, unread: true, cat: 'キャンペーン', date: '2025/4/28', title: 'D-Port利用者特典クーポンを配信しました' },
   { id: 3, unread: true, cat: 'お知らせ', date: '2025/4/25', title: 'アプリの新しいバージョンを公開しました(ver.2.4.0)' },
-  { id: 4, unread: true, cat: 'マーケット', date: '2025/4/21', title: '「株chat」で話題の銘柄をAIに聞けるようになりました' },
+  { id: 4, unread: true, cat: 'マーケット', date: '2025/4/21', title: '「株talk」で話題の銘柄をAIに聞けるようになりました' },
   { id: 5, unread: true, cat: 'お知らせ', date: '2025/4/15', title: 'パスキー認証によるログインに対応しました' },
   { id: 6, unread: false, cat: 'お知らせ', date: '2025/4/1', title: '新年度のご案内と各種手数料の改定について' },
   { id: 7, unread: false, cat: 'お知らせ', date: '2025/3/24', title: 'メンテナンス完了のお知らせ' },

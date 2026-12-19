@@ -9,5 +9,5 @@
 <path d="M0 50 L0 63 C10 70 22 74.5 33 76.2 L27.5 82.5 L44.5 76.8 C60 76 75 71 88 63 L88 50 Z" fill="#fff"/>
 </g>
 <text x="49.3" y="29.5" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic UI','Meiryo',sans-serif" font-size="26" font-weight="900" fill="#2b86d0" stroke="#2b86d0" stroke-width="0.6" stroke-linejoin="round" paint-order="stroke" transform="skewX(-12)" text-anchor="middle">株</text>
-<text x="53.6" y="54.5" font-family="'Arial','Helvetica Neue',sans-serif" font-size="28" font-weight="900" fill="#2b86d0" stroke="#2b86d0" stroke-width="0.6" stroke-linejoin="round" paint-order="stroke" textLength="64" lengthAdjust="spacingAndGlyphs" transform="skewX(-12)" text-anchor="middle">chat</text>
+<text x="53.6" y="54.5" font-family="'Arial','Helvetica Neue',sans-serif" font-size="28" font-weight="900" fill="#2b86d0" stroke="#2b86d0" stroke-width="0.6" stroke-linejoin="round" paint-order="stroke" textLength="64" lengthAdjust="spacingAndGlyphs" transform="skewX(-12)" text-anchor="middle">talk</text>
 </svg>

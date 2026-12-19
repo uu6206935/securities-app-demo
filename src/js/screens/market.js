@@ -70,7 +70,7 @@ function findStocks(q) {
   if (!k) return [];
   return stocks().filter(x => x.code.startsWith(k) || norm(x.name).includes(k) || norm(x.market).includes(k));
 }
-const KEYWORDS = ['ABC', 'トヨタ', 'ソニー', '9984', '東京エレクトロン'];   // 長い札を最後にして、右端で切れて見えることで横にずらせると分かるように
+const KEYWORDS = ['大和', 'トヨタ', 'ソニー', '9984', '東京エレクトロン'];   // 長い札を最後にして、右端で切れて見えることで横にずらせると分かるように
 
 /* 一覧の1行(銘柄検索・ランキングで共通)。rank は順位、label は右下の小さな数字の見出し(売買代金など) */
 function stockRow(x, rank, label) {
@@ -156,7 +156,7 @@ const RANK_MORE = {
     { code: '9984', name: 'ソフトバンクグループ', market: '東証プライム', price: '9,180', chg: '+858(+10.31%)', sub: '3,271万株' },
     { code: '7203', name: 'トヨタ自動車', market: '東証プライム', price: '2,684.0', chg: '-21.5(-0.79%)', sub: '2,845万株' },
     { code: '8411', name: 'みずほフィナンシャルグループ', market: '東証プライム', price: '3,412', chg: '+46(+1.37%)', sub: '1,904万株' },
-    { code: '1234', name: 'ABC証券グループ本社', market: '東証プライム', price: '1,110.5', chg: '+7.5(+0.67%)', sub: '1,215万株' },
+    { code: '8601', name: '大和証券グループ本社', market: '東証プライム', price: '1,110.5', chg: '+7.5(+0.67%)', sub: '1,215万株' },
     { code: '3912', name: 'モバイルファクトリー', market: '東証スタンダード', price: '1,245', chg: '+300(+31.75%)', sub: '1,182万株' },
   ],
 };
@@ -230,9 +230,9 @@ function mountNews(root) {
 }
 
 /* ---- コンテンツ ---- */
-/* 「株chat」の案内(銘柄・最新の株価材料・AI・チャット は赤) */
-const KABU_TALK = `<a class="mk-ban" href="#" data-toast="株chatを開きます(見本)">
-    <img class="kt" src="src/img/market_kabutalk.svg" alt="株chat" width="44" height="43">
+/* 「株talk」の案内(銘柄・最新の株価材料・AI・チャット は赤) */
+const KABU_TALK = `<a class="mk-ban" href="#" data-toast="株talkを開きます(見本)">
+    <img class="kt" src="src/img/market_kabutalk.svg" alt="株talk" width="44" height="43">
     <p><em>話題の銘柄</em>や<em>最新の株価材料</em>を<em>AI</em>が<br><em>チャット</em>でお答えします！</p>
   </a>`;
 const video = v => `<li><a class="mk-vd" href="#" data-toast="動画を再生します(見本)">
@@ -242,7 +242,7 @@ const video = v => `<li><a class="mk-vd" href="#" data-toast="動画を再生し
 const contentsBody = () => `
   <h2 class="mk-h2">サポートコンテンツ</h2>
   ${KABU_TALK}
-  <div class="mk-h2 mk-vh"><h2>マーケット動画</h2><a class="info" href="#" data-toast="マーケット動画はABC証券が配信する投資情報です(見本)">${icon('info')}本コンテンツについて</a></div>
+  <div class="mk-h2 mk-vh"><h2>マーケット動画</h2><a class="info" href="#" data-toast="マーケット動画は大和証券が配信する投資情報です(見本)">${icon('info')}本コンテンツについて</a></div>
   <div class="mk-chips mk-vtabs" role="tablist">${VIDEO_TABS.map((t, i) =>
     `<button role="tab" data-vt="${esc(t)}" class="${i ? '' : 'on'}"${i ? '' : ' aria-selected="true"'}>${esc(t)}</button>`).join('')}</div>
   <ul class="mk-videos">${VIDEOS.map(video).join('')}</ul>`;
