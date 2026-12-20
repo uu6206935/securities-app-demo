@@ -15,31 +15,56 @@
   --card:#ffffff;
   --pill:#ececec;       /* 「国内株式」などの小さな札(白地の上) */
   --link:#1a43c8;
+  --focus:#d7330b;      /* キーボードで選んでいる所の枠(各画面の枠と同じ赤。2px 離して描くので赤いボタンの周りでも見える) */
   --green:#00b328;      /* 連携中 */
   --g-red:linear-gradient(90deg,#ec8494 0%,#f2b8c0 100%);
   --g-blue:linear-gradient(90deg,#82b3eb 0%,#b6d4f4 100%);
-  --top:44px;           /* 画面上のステータスバーの高さ */
-  --bot:34px;           /* 画面下のホームバーの高さ */
+  /* 画面上のステータスバーと、画面下のホームバーの高さ。
+     ふだんは iPhone と同じ 44px / 34px。ホーム画面に追加して開いたときなど、端末の欠けの方が大きければそちらに合わせる */
+  --top:max(44px,env(safe-area-inset-top,0px));
+  --bot:max(34px,env(safe-area-inset-bottom,0px));
   --nav:52px;           /* 下のタブの高さ(ホームバーを除く) */
+  /* 上の帯(ステータスバーの下の、見出しと「‹」の段)の高さ。どの画面もこの高さにそろえて、
+     画面を移ったときに見出しと区切り線の位置が跳ねないようにする(参考画像の「資産一覧」の帯と同じ) */
+  --bar:44px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
-body{background:#d9dcdf;overflow:hidden}
+/* 横向きにしても文字を勝手に大きくしない。ダブルタップでの拡大をやめて、押した反応を遅らせない(つまんで拡大はできる)。
+   画面全体が引っぱられて動いたり、引っぱって再読み込みになったりしないようにする */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none}
+body{background:#d9dcdf;overflow:hidden;overscroll-behavior:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 a{color:inherit;text-decoration:none}
 img,svg{display:block}
+/* 長押しでリンクや画像のメニューが出たり、PC でドラッグできたりしないように(アプリらしく) */
+a,img{-webkit-touch-callout:none;-webkit-user-drag:none}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}
+/* 太字は 700 まで。<b> の決まりの太さ(bolder)のままだと、太字の中では 900 になり、Windows では極太の別の字形で出てしまう */
+b,strong{font-weight:700}
 ul,ol{list-style:none}
+[hidden]{display:none!important}
 .num{font-variant-numeric:tabular-nums}
 .up{color:var(--up)}
 .ic{display:inline-block;width:24px;height:24px;flex:none}
+/* 読み上げにだけ使う文字(見た目には出さない) */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
 /* ---- 画面の外枠 ----
    スマホでは画面いっぱい。PCでは中央に iPhone 風の枠で表示する */
-#app{position:relative;width:100%;height:100dvh;margin:0 auto;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+#app{position:relative;width:100%;height:100vh;height:100dvh;margin:0 auto;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
 @media (min-width:520px) and (min-height:700px){
   body{display:flex;align-items:center;justify-content:center;min-height:100dvh}
   #app{width:375px;height:812px;max-height:calc(100dvh - 32px);border-radius:52px;box-shadow:0 0 0 10px #fff,0 0 0 11px #d6d6d6,0 24px 60px rgba(0,0,0,.25)}
+}
+/* PC で窓の背が低いとき・スマホを横にしたとき:枠を描く高さがないので、幅 375px の縦長のまま中央に置く(横いっぱいに伸ばさない) */
+@media (min-width:520px) and (max-height:699px){
+  body{display:flex;justify-content:center}
+  #app{width:375px;box-shadow:0 0 0 1px #cdd0d3}
+}
+/* スマホを横にしたとき(背が低い):横向きの iPhone にはステータスバーがないので、上下の空きを詰めて中身を多く見せる */
+@media (orientation:landscape) and (max-height:500px){
+  :root{--top:max(14px,env(safe-area-inset-top,0px));--bot:max(10px,env(safe-area-inset-bottom,0px))}
 }
 #view{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
 /* 上の切り欠きと下のホームバー(枠の一部として描く。スマホ本体で開いたときは本体のものがあるので出さない) */
@@ -48,58 +73,147 @@ ul,ol{list-style:none}
 @media (min-width:520px) and (min-height:700px){.dev-notch,.dev-bar{display:block}}
 .dev-notch{position:absolute;top:0;left:50%;width:150px;height:30px;transform:translateX(-50%);background:#fff;border-radius:0 0 20px 20px;z-index:50;pointer-events:none;box-shadow:0 1px 0 #e6e6e6}
 .dev-bar{position:absolute;bottom:8px;left:50%;width:134px;height:5px;transform:translateX(-50%);background:#111;border-radius:3px;z-index:60;pointer-events:none}
+/* 読み込み中の印(画面のモジュールを読み終えるまで。0.4秒たっても終わらないときだけ見せる) */
+.boot{flex:1;display:flex;align-items:center;justify-content:center;opacity:0;animation:bootIn .2s ease .4s forwards}
+.boot span{width:28px;height:28px;border-radius:50%;border:3px solid #dedede;border-top-color:var(--red);animation:spin .8s linear infinite}
+@keyframes bootIn{to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ステータスバーの所を押すと、いまの画面をいちばん上へ戻す(iPhone と同じ。main.js)。見た目はなし */
+.status-tap{position:absolute;top:0;left:0;right:0;height:var(--top);z-index:25}
 
 /* ---- 画面の中の並び ----
    .scr …… 1画面。上から .scr-head(固定) .scr-body(ここだけ縦に動く) .tabbar(固定) */
 .scr{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
 .scr-head{flex:none;padding-top:var(--top);background:#fff}
-.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-y:contain}
 .scr-body::-webkit-scrollbar{display:none}
 .scr-body.pad-top{padding-top:var(--top)}
 /* 上に固定の部分がない画面では、縦に動かしたとき中身がステータスバー(切り欠き)の下にもぐらないよう、
    その画面の地の色の帯を上に重ねる(main.js が .scr の頭に置き、色を合わせる) */
 .scr-status{position:absolute;top:0;left:0;right:0;height:var(--top);z-index:15;pointer-events:none}
-.scr-title{height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+/* 上の帯の小さな見出し。大きさは参考画像の「資産一覧」に合わせ、設定一覧・お知らせ・記事などの見出しも同じにする */
+.scr-title{height:var(--bar);display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700}
 
 /* ---- 下のタブ(ホーム/資産情報/マーケット/アカウント/お知らせ) ---- */
-.tabbar{flex:none;display:flex;background:#fff;height:calc(var(--nav) + var(--bot));padding-bottom:var(--bot);box-shadow:0 -1px 6px rgba(0,0,0,.06);position:relative;z-index:20}
-.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5c5c5c;font-size:12.5px;letter-spacing:.01em;position:relative}
-.tabbar a .ic{width:22px;height:22px}
+.tabbar{flex:none;display:flex;background:#fff;height:calc(var(--nav) + var(--bot));padding-bottom:var(--bot);box-shadow:0 -1px 6px rgba(0,0,0,.06);position:relative;z-index:20;-webkit-user-select:none;user-select:none}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5c5c5c;font-size:12.5px;letter-spacing:.01em;position:relative;transition:opacity .12s}
+.tabbar a .ic{width:22px;height:22px;transition:transform .12s ease}
 .tabbar a.on{color:var(--red);font-weight:700}
+/* 押している間は、アイコンを少し縮めて薄くする(押した手ごたえ) */
+.tabbar a:active{opacity:.6;filter:none}
+.tabbar a:active .ic{transform:scale(.88)}
 @media (max-width:350px){.tabbar a{font-size:11px;letter-spacing:-.02em}}  /* 幅320pxなどで「マーケット」「アカウント」がつながって見えないように */
 .tabbar .badge{position:absolute;top:4px;left:calc(50% + 4px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center}
 .tabbar .dot{position:absolute;top:6px;left:calc(50% + 6px);width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 1.5px #fff}
 
+/* ---- 押したときの反応 ----
+   押せる物(リンク・ボタン・data-toast・data-ext)は、押している間だけ少し暗くする。
+   :where で強さを 0 にしてあるので、画面ごとの CSS で別の反応を決めれば、そちらが勝つ */
+:where(a[href],button:not(:disabled),[role="button"],[data-toast],[data-ext]){transition:filter .12s ease}
+:where(a[href],button:not(:disabled),[role="button"],[data-toast],[data-ext]):active{filter:brightness(.94)}
+/* PC のマウスでも、li や div に付けた押せる所は指の形にする(リンクとボタンは、もともと指の形) */
+:where([role="button"],[data-toast],[data-ext]){cursor:pointer}
+
+/* ---- キーボードで選んでいる所 ----
+   マウスや指で押したときは枠を出さず、Tab キーなどで移ったときだけ赤い枠を出す */
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tabbar a:focus-visible{outline-offset:-4px;border-radius:10px}
+.toptabs a:focus-visible,.scr-body:focus-visible{outline-offset:-3px}
+/* シートや見出しなど、JS がフォーカスを移すだけの入れ物には枠を出さない */
+.sheet:focus-visible,:not(a,button,input,select,textarea)[tabindex="-1"]:focus-visible{outline:none}
+
 /* ---- よく使う部品 ---- */
 .card{background:var(--card);border-radius:12px}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;height:46px;border-radius:8px;font-size:15px;font-weight:700;letter-spacing:.04em}
-.btn-red{background:var(--red);color:#fff}
-.btn-white{background:#fff;color:var(--ink);border:1px solid #dcdcdc}
-.btn-sm{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px;border:1px solid #d6d6d6;border-radius:6px;background:#fff;font-size:13px;font-weight:700;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:46px;border-radius:8px;font-size:15px;font-weight:700;letter-spacing:.04em;-webkit-user-select:none;user-select:none;transition:filter .12s ease,background-color .12s ease,box-shadow .12s ease}
+/* ボタンの下の縁には、参考画像と同じ薄い影を付ける(赤は少し濃く、白と小さなボタンは淡く)。押している間は影を弱めて、沈んだように見せる */
+.btn-red{background:var(--red);color:#fff;box-shadow:0 1px 1px rgba(0,0,0,.3)}
+.btn-white{background:#fff;color:var(--ink);border:1px solid #dcdcdc;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.btn-sm{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px;border:1px solid #d6d6d6;border-radius:6px;background:#fff;font-size:13px;font-weight:700;color:var(--ink);-webkit-user-select:none;user-select:none;box-shadow:0 1px 1px rgba(0,0,0,.1);transition:background-color .12s ease,box-shadow .12s ease}
+.btn-red:active{filter:brightness(.9);box-shadow:0 0 1px rgba(0,0,0,.3)}
+.btn-white:active,.btn-sm:active{background:#efefef;filter:none;box-shadow:0 0 1px rgba(0,0,0,.1)}
+/* 押せないとき(入力が足りないなど) */
+.btn:disabled,.btn-sm:disabled,.btn[aria-disabled="true"]{opacity:.4;cursor:default;pointer-events:none}
 .pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;background:rgba(255,255,255,.78);font-size:12px;color:var(--ink);white-space:nowrap}
 .pill.gray{background:var(--pill)}
-.info{display:inline-flex;align-items:center;gap:3px;color:var(--sub);font-size:12px}
+.info{display:inline-flex;align-items:center;gap:3px;color:var(--sub);font-size:12px;transition:opacity .12s}
 .info .ic{width:14px;height:14px}
+.info:active{opacity:.55;filter:none}
 
 /* 上のタブ(マーケット画面など。横にずらせる) */
-.toptabs{display:flex;overflow-x:auto;scrollbar-width:none;background:#fff;box-shadow:inset 0 -1px 0 #e3e3e3}
+.toptabs{display:flex;overflow-x:auto;scrollbar-width:none;background:#fff;box-shadow:inset 0 -1px 0 #e3e3e3;overscroll-behavior-x:contain;-webkit-user-select:none;user-select:none}
 .toptabs::-webkit-scrollbar{display:none}
-.toptabs a{flex:none;height:48px;display:flex;align-items:center;padding:2px 16px 0;font-size:15px;color:#555;white-space:nowrap;border-bottom:2px solid transparent}
+.toptabs a{flex:none;height:48px;display:flex;align-items:center;padding:2px 16px 0;font-size:15px;color:#555;white-space:nowrap;border-bottom:2px solid transparent;transition:background-color .12s}
 .toptabs a:first-child{padding-left:8px}
 .toptabs a.on{color:var(--red);font-weight:700;border-bottom-color:var(--red)}
+.toptabs a:active{background:#f3f3f3;filter:none}
 
 /* 値上がり=赤、値下がり=青 のグラデーションの帯カード */
 .gcard{border-radius:8px;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .gcard.red{background:var(--g-red)}
 .gcard.blue{background:var(--g-blue)}
 
-/* 下から出てくるシート */
-.sheet-dim{position:absolute;inset:0;background:rgba(0,0,0,.2);z-index:30;animation:dimIn .2s ease}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 200px);background:#fff;border-radius:16px 16px 0 0;z-index:31;display:flex;flex-direction:column;animation:sheetIn .25s ease}
-.sheet-grip{flex:none;height:22px;display:flex;align-items:center;justify-content:center}
+/* ---- 下から出てくるシート ----
+   .sheet-dim(後ろを暗くする地)と .sheet(シート)を、画面(.scr)のいちばん後ろに並べて置く。
+   出るときは下からせり上がり、.out を付けると下がって消える(ui.js の openSheet はこれを使う)。
+   開いている間は、後ろの画面は縦に動かない */
+.sheet-dim{position:absolute;inset:0;background:rgba(0,0,0,.2);z-index:30;animation:dimIn .25s ease;touch-action:none}
+/* 中身が背の低い画面に入りきらないときは、シートごと縦に動かせる(下のボタンまで届くように)。
+   高さの上限は、ふつうは上を 200px 空ける。背の低い画面(幅320px の機種など)では空きを 56px まで詰め、612px までは伸ばす
+   (200px 空けたままだと、短いシートでも中で縦に動かすことになるため。812px 以上の画面では今までと同じ) */
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:max(calc(100% - 200px),min(612px,calc(100% - 56px)));background:#fff;border-radius:16px 16px 0 0;z-index:31;display:flex;flex-direction:column;animation:sheetIn .3s cubic-bezier(.2,.85,.3,1);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.sheet::-webkit-scrollbar{display:none}
+.sheet:focus{outline:none}
+/* つまみ。下へ引くと閉じる(main.js)。指で引いたときに画面が動かないよう、ここではスクロールさせない */
+.sheet-grip{flex:none;height:22px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
 .sheet-grip::before{content:"";width:36px;height:4px;border-radius:2px;background:#b5b5b5}
+.sheet.out{transform:translateY(100%);transition:transform .2s ease-in}
+.sheet-dim.out{opacity:0;transition:opacity .2s ease-in}
+.scr:has(> .sheet) > .scr-body{overflow:hidden}
 @keyframes dimIn{from{opacity:0}}
-@keyframes sheetIn{from{transform:translateY(40%);opacity:.4}}
+@keyframes sheetIn{from{transform:translateY(100%)}}
 
-/* 画面右下などに一瞬出すお知らせ */
-.toast{position:absolute;left:50%;bottom:calc(var(--nav) + var(--bot) + 14px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:rgba(30,30,30,.9);color:#fff;font-size:13px;line-height:1.5;text-align:center;padding:9px 14px;border-radius:8px;z-index:90;animation:dimIn .2s ease}
+/* シートの見出し(どの画面のシートも同じ形: つまみのすぐ下に、真ん中寄せの 16px の太字)。
+   右上に閉じるボタンを置くときは、シートの中(見出しの後ろ)に
+   <button type="button" class="sheet-x" data-sheet-close aria-label="閉じる">${icon('close')}</button> を入れる。
+   そのときは見出しの左右を空けて、長い見出しでも ✕ に重ならないようにする */
+.sheet-ttl{position:relative;flex:none;padding:2px 20px 12px;font-size:16px;font-weight:700;line-height:24px;text-align:center;word-break:auto-phrase;text-wrap:balance}
+.sheet:has(> .sheet-x) .sheet-ttl{padding-inline:52px}
+.sheet-x{position:absolute;top:16px;right:8px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:20px;color:#555}
+.sheet-x .ic{width:22px;height:22px}
+.sheet-x:active{background:#f0f0f0;filter:none}
+
+/* 外部サイトへ移る前の確認シート(ui.js の openExt。data-ext の付いた所を押すと出る) */
+.ext-sheet{padding-bottom:calc(var(--bot) + 10px)}
+.ext-body{padding:0 20px;text-align:center}
+.ext-body .sheet-ttl{padding-inline:0}
+.ext-to{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:2px;padding:12px 14px;border-radius:10px;background:#f4f4f4;font-size:15px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.ext-to .ic{width:18px;height:18px;color:var(--sub)}
+.ext-to b{font-weight:700;min-width:0}
+.ext-note{margin-top:12px;font-size:13px;line-height:1.65;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
+.ext-btns{display:flex;gap:10px;margin-top:20px}
+.ext-btns .btn{flex:1 1 0;width:auto;min-width:0;letter-spacing:.02em}
+
+/* ---- トースト(画面の下に一瞬出す一言) ----
+   要素はずっと置いたまま、.show の間だけ見せる(ui.js の toast)。下にタブのない画面では、そのぶん下に出す。押しても下の物に届く。
+   下からのシートが開いている間は、ui.js の placeToast がシートの上端のすぐ上へ移す(シートの中の文やボタンを隠さないように) */
+.toast{position:absolute;left:50%;bottom:calc(var(--nav) + var(--bot) + 14px);transform:translate(-50%,6px);width:max-content;max-width:calc(100% - 32px);background:rgba(30,30,30,.9);color:#fff;font-size:13px;line-height:1.5;text-align:center;padding:9px 14px;border-radius:8px;z-index:90;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .2s ease,transform .2s ease}
+#app:not(:has(.tabbar)) .toast{bottom:calc(var(--bot) + 24px)}
+
+/* ---- 画面を出せなかったとき・知らない URL のとき(main.js) ---- */
+/* 上下の真ん中に置く(上下の余白は auto で取るので、背の低い画面で入りきらないときも上が切れずに縦に動かせる) */
+.err-body{display:flex;flex-direction:column;align-items:center;padding:calc(var(--top) + 24px) 28px 40px;text-align:center;background:var(--bg)}
+.err-body > :first-child{margin-top:auto}
+.err-ic{width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--red);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.err-ic .ic{width:32px;height:32px}
+.err-body h1{margin-top:18px;font-size:18px;line-height:1.5;font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
+.err-body p{margin-top:8px;font-size:14px;line-height:1.7;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
+.err-body .err-code{margin-top:6px;font-size:12px;color:var(--mute)}
+.err-btns{display:flex;flex-direction:column;gap:12px;width:100%;max-width:300px;margin:28px 0 auto}
+
+/* ---- 動きを減らす設定のとき ----
+   シート・トースト・タブの動きを止めて、すぐに切り替える(スクロールも飛ぶように。ui.js の calm) */
+@media (prefers-reduced-motion:reduce){
+  .sheet,.sheet-dim,.toast,.tabbar a .ic,.boot span{animation:none!important;transition:none!important}
+}

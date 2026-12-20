@@ -3,57 +3,142 @@
 .nt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .nt .scr-body{background:var(--bg)}
 
-/* 上：小さな見出しと、絞り込みの札(横にずらせる) */
-.nt-head{border-bottom:1px solid #ececec}
-/* 右端の白いぼかし：札の続きがあることを見せる(右端までずらしたら消す) */
+/* 上：小さな見出しと「すべて既読」、絞り込みの札(横にずらせる) */
+.nt-head{position:relative;border-bottom:1px solid #ececec}
+.nt-all{position:absolute;top:var(--top);right:4px;height:44px;padding:0 12px;font-size:13px;font-weight:700;color:var(--red)}
+.nt-all:active{opacity:.5}
+.nt-all:disabled{color:#b5b5b5;cursor:default;opacity:1}
+/* 両端の白いぼかし：札の続きがあることを見せる(端までずらしたら消す) */
 .nt-fwrap{position:relative}
-.nt-fwrap::after{content:"";position:absolute;top:0;right:0;bottom:0;width:24px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);pointer-events:none;transition:opacity .2s}
-.nt-fwrap.end::after{opacity:0}
-.nt-filters{display:flex;gap:8px;padding:2px 16px 12px;overflow-x:auto;scrollbar-width:none}
+.nt-fwrap::before,.nt-fwrap::after{content:"";position:absolute;top:0;bottom:12px;width:24px;pointer-events:none;transition:opacity .2s;z-index:1}
+.nt-fwrap::before{left:0;background:linear-gradient(270deg,rgba(255,255,255,0),#fff)}
+.nt-fwrap::after{right:0;background:linear-gradient(90deg,rgba(255,255,255,0),#fff)}
+.nt-fwrap.start::before,.nt-fwrap.end::after{opacity:0}
+/* 札は1つだけ選ぶ切り替えなので、マーケットのコンテンツ(参考画像)・ランキング・ニュースの札と同じ形にする
+   (灰色の角丸の四角。選んでいる札は赤く塗る)。いくつも選べる絞り込み(資産一覧)だけが、枠線の丸い札 */
+.nt-filters{display:flex;gap:8px;padding:2px 17px 12px;overflow-x:auto;scrollbar-width:none}
 .nt-filters::-webkit-scrollbar{display:none}
-.nt-f{flex:none;height:32px;padding:0 14px;border:1px solid #d6d6d6;border-radius:16px;background:#fff;font-size:13px;font-weight:700;color:var(--ink2)}
-.nt-f.on{border-color:var(--red);background:#fff3f0;color:var(--red)}
+.nt-f{flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 14px;border-radius:4px;background:#f2f2f2;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--ink);white-space:nowrap;transition:background-color .15s,color .15s}
+.nt-f:active{filter:brightness(.92)}
+.nt-f.on{background:var(--red);color:#fff}
+/* 枠の外側に出すと、横にずらせる列の上下で切れるので、内側に描く(赤く塗った札の上では白で) */
+.nt-f:focus-visible{outline-offset:-4px}
+.nt-f.on:focus-visible{outline-color:#fff}
+/* 「未読」の札に添える件数(赤く塗った札の上では、白地に赤い数字にする) */
+.nt-fc{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;letter-spacing:0;line-height:18px;text-align:center}
+.nt-f.on .nt-fc{background:#fff;color:var(--red)}
 
-/* 一覧：白いカードの中に行を並べる。未読は赤い点と太字 */
-.nt-list{margin:12px 9px 0;border-radius:10px;overflow:hidden}
+/* 一覧：月ごとの小見出しと、白いカードの中の行。未読は赤い点と太字 */
+.nt-month{padding:16px 17px 7px;font-size:12px;font-weight:700;color:var(--sub)}
+.nt-month:first-child{padding-top:14px}
+.nt-list{margin:0 9px;border-radius:10px;overflow:hidden}
 .nt-list li+li{border-top:1px solid #ececec}
-.nt-row{display:flex;align-items:center;gap:6px;padding:12px 10px 13px 8px}
+.nt-row{display:flex;align-items:center;gap:6px;padding:12px 10px 13px 8px;transition:background-color .15s}
+.nt-row:active{background:#f4f4f4}
+.nt-row:focus-visible,.nt-rl:focus-visible{outline-offset:-3px}
 .nt-mark{flex:none;align-self:flex-start;width:8px;height:8px;margin-top:6px;border-radius:50%}
 .nt-row.unread .nt-mark{background:var(--red)}
 .nt-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
 .nt-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub)}
 .nt-ttl{font-size:14px;line-height:1.5;color:var(--ink2)}
 /* 見出しと題は文節で折り返し、1文字だけ次の行に残さない。本文は「ー」や小さいかなを行の頭に置かない
-   (本文の段落まで文節で折ると右が大きくでこぼこになるので、文節で折るのは短い箇条書きの行だけ .li) */
-.nt-ttl,.nt-art h2{word-break:auto-phrase;text-wrap:pretty;line-break:strict}
+   (本文の段落まで文節で折ると右が大きくでこぼこになるので、文節で折るのは短い箇条書きの行と表だけ) */
+.nt-ttl,.nt-art h2,.nt-text h3,.nt-rel .nt-rl > span{word-break:auto-phrase;text-wrap:pretty;line-break:strict}
 .nt-text{line-break:strict}
+.nt-text p,.nt-text li,.nt-dl dd{text-wrap:pretty}
 /* 「【」「「」で始まる題は、かっこの左の空き(半字)のぶん左へ出して、札・日付と左をそろえる */
 .nt-ttl.hang,.nt-art h2.hang{text-indent:-.5em}
+/* 使えるブラウザでは、2行め以降の頭に来た始めのかっこ(「（iFree…」など)も、左の空きを詰めてそろえる。
+   1行めも同じく詰まるので、上の text-indent はやめる */
+@supports (text-spacing-trim:trim-start){
+  .nt{text-spacing-trim:trim-start}
+  .nt-ttl.hang,.nt-art h2.hang{text-indent:0}
+}
 .nt .nw{white-space:nowrap}
 .nt-row.unread .nt-ttl{font-weight:700;color:var(--ink)}
 .nt-row .chev{width:18px;height:18px;color:#a8a8a8}
 /* 分類の札 */
-.nt-cat{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;background:var(--pill);font-size:11px;font-weight:700;color:#555}
+.nt-cat{flex:none;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;background:var(--pill);font-size:11px;font-weight:700;color:#555}
 .nt-cat.imp{background:#fde7e3;color:var(--red)}
+.nt-cat.tr{background:#e3f3e8;color:#1c7340}
+.nt-cat.mt{background:#ecebf6;color:#4b4597}
 .nt-cat.cp{background:#fff0d6;color:#9a5b00}
+.nt-cat.sv{background:#e2f2f3;color:#16686d}
 .nt-cat.mk{background:#e5eefb;color:#2357a8}
-.nt-empty{padding:40px 16px;text-align:center;font-size:14px;color:var(--sub)}
-.nt-note{padding:14px 16px 24px;text-align:center;font-size:12px;color:var(--mute)}
+.nt-foot{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 16px 20px;text-align:center;font-size:12px;color:var(--mute)}
+.nt-setlink{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:700;color:var(--ink2)}
+.nt-setlink:active{background:#e6e6e6}
+.nt-setlink .ic{width:16px;height:16px;color:var(--sub)}
+/* 絞り込みに何もないとき */
+.nt-empty{display:flex;flex-direction:column;align-items:center;padding:56px 24px 40px;text-align:center}
+.nt-empty-ic{display:flex;align-items:center;justify-content:center;width:64px;height:64px;margin-bottom:14px;border-radius:50%;background:#e6e6e6;color:#9a9a9a}
+.nt-empty-ic .ic{width:30px;height:30px}
+.nt-empty p{font-size:14px;font-weight:700;color:var(--ink2)}
+.nt-empty p.sub{margin-top:6px;font-size:12.5px;font-weight:400;color:var(--sub)}
+.nt-showall{margin-top:20px;height:36px;padding:0 16px}
+.nt-showall:active{background:#f2f2f2}
 
 /* ---- 本文 ---- */
 .nt-bar{position:relative;border-bottom:1px solid #ececec}
-.nt-back{position:absolute;left:6px;bottom:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.nt-back{position:absolute;left:6px;bottom:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px}
+.nt-back:active{background:#f0f0f0}
 .nt-back .ic{width:26px;height:26px}
 .nt-art{margin:12px 9px 0;padding:18px 16px 20px}
 .nt-art h2{margin-top:10px;font-size:17px;font-weight:700;line-height:1.5}
-.nt-text{margin-top:14px;padding-top:14px;border-top:1px solid #ececec}
-.nt-text p{font-size:14px;line-height:1.75;color:var(--ink2)}
-.nt-text p+p{margin-top:12px}
-/* 段落の中の1行(\n で分けた行)。「・」の箇条書きは、2行目以降を「・」の後ろにそろえる */
-.nt-text .ln,.nt-text .li{display:block}
-.nt-text .li{padding-left:1em;text-indent:-1em;word-break:auto-phrase}
+.nt-text{margin-top:14px;padding-top:4px;border-top:1px solid #ececec}
+.nt-text p{margin-top:12px;font-size:14px;line-height:1.75;color:var(--ink2)}
+.nt-text b{font-weight:700;color:var(--ink)}
+/* 小見出し */
+.nt-text h3{margin-top:20px;font-size:15px;font-weight:700;line-height:1.5;color:var(--ink)}
+.nt-text h3+*{margin-top:8px}
+/* 箇条書き：行頭の小さな点。2行目以降は点の後ろにそろえる */
+.nt-ul{margin-top:10px}
+.nt-ul li{position:relative;padding-left:16px;font-size:14px;line-height:1.7;color:var(--ink2);word-break:auto-phrase}
+.nt-ul li+li{margin-top:4px}
+.nt-ul li::before{content:"";position:absolute;left:5px;top:.78em;width:5px;height:5px;border-radius:50%;background:#9a9a9a}
+/* [見出し, 説明] の行：太字の見出し(条の名前など)の下に説明。説明は長い文なので、段落と同じく文節では折らない */
+.nt-ul .nt-li2 + li,.nt-ul li + .nt-li2{margin-top:10px}
+/* 中の {…}(折り返さない所)も span なので、li のすぐ下の2つだけに効かせる */
+.nt-li2 > b,.nt-li2 > span{display:block}
+.nt-li2 > span{margin-top:2px;word-break:normal;line-break:strict}
+/* 手順：丸の中に番号 */
+.nt-ol{margin-top:10px;counter-reset:st}
+.nt-ol li{position:relative;padding-left:30px;font-size:14px;line-height:1.7;color:var(--ink2);counter-increment:st;word-break:auto-phrase}
+.nt-ol li+li{margin-top:8px}
+.nt-ol li::before{content:counter(st);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#fff3f0;border:1px solid #f2b9aa;color:var(--red);font-size:12px;font-weight:700;line-height:20px;text-align:center}
+/* 項目と内容の表(日時・約定の内容など) */
+.nt-dl{margin:12px 0 0;padding:2px 12px;border-radius:8px;background:#f6f6f6}
+/* 項目名(小さめの文字)と内容は、1行めの文字の並び(ベースライン)でそろえる */
+.nt-dl div{display:flex;align-items:baseline;gap:12px;padding:9px 0}
+.nt-dl div+div{border-top:1px solid #e6e6e6}
+.nt-dl dt{flex:none;width:6.2em;font-size:12.5px;line-height:1.6;color:var(--sub)}
+.nt-dl dd{flex:1;min-width:0;margin:0;font-size:14px;line-height:1.6;color:var(--ink);font-variant-numeric:tabular-nums;word-break:auto-phrase}
+/* 項目名の列の幅は、その表でいちばん長い項目名に合わせる(項目名4文字ぶんの 50px より狭くはしない)。
+   「開始」「終了」だけの表などで内容の列を広く使えるので、幅320pxでも日時(折り返さない所)が枠からはみ出さない */
+@supports (grid-template-columns:subgrid){
+  .nt-dl{display:grid;grid-template-columns:minmax(50px,max-content) minmax(0,1fr);column-gap:12px}
+  .nt-dl div{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:baseline}
+  .nt-dl dt{width:auto}
+}
+/* ※の注意書き：※の後ろに2行目以降をそろえる */
+.nt-notes{margin-top:12px}
+.nt-notes p{margin-top:4px;padding-left:1em;text-indent:-1em;font-size:12.5px;line-height:1.65;color:var(--sub)}
+/* 特に気をつけてほしい一文(全体を細い枠で囲む) */
+.nt-text .nt-box{display:flex;gap:8px;margin-top:14px;padding:12px;border:1px solid #f1c4b8;border-radius:8px;background:#fff6f3;font-size:14px;font-weight:500;line-height:1.65;color:#a8290a}
+.nt-box .ic{width:20px;height:20px;margin-top:2px}
 .nt-sign{margin-top:18px;text-align:right;font-size:13px;color:var(--sub)}
-.nt-pager{display:flex;justify-content:space-between;padding:14px 12px 0}
-.nt-pager a{display:flex;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--ink2)}
+/* 関連リンク */
+.nt-rel{margin:12px 9px 0;padding:14px 0 4px}
+.nt-rel h3{padding:0 16px 6px;font-size:13px;font-weight:700;color:var(--sub)}
+.nt-rel li+li .nt-rl{border-top:1px solid #ececec}
+.nt-rl{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:10px 12px 10px 16px;text-align:left;font-size:14px;font-weight:500;color:var(--link);transition:background-color .15s}
+.nt-rl:active{background:#f4f4f4}
+.nt-rl > span{flex:1;min-width:0}
+.nt-rl .chev{width:18px;height:18px;color:#a8a8a8}
+.nt-rl .ext{width:18px;height:18px;color:#8a8a8a}
+.nt-pager{display:flex;justify-content:space-between;padding:10px 4px 0}
+.nt-pager a{display:flex;align-items:center;gap:2px;min-height:44px;padding:0 8px;border-radius:8px;font-size:13px;font-weight:700;color:var(--ink2)}
+.nt-pager a:active{background:#e6e6e6}
 .nt-pager .ic{width:18px;height:18px;color:var(--sub)}
-.nt-backbtn{width:auto;margin:16px 9px 24px;font-size:14px}
+.nt-backbtn{width:auto;margin:8px 9px 24px;font-size:14px}
+.nt-backbtn:active{background:#f2f2f2}

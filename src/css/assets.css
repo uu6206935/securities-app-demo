@@ -1,5 +1,5 @@
-/* assets.css — 資産一覧(資産情報タブ)と、資産を押したときに下から出る詳細シート */
-.as .scr-body{background:#fff;padding-bottom:16px}
+/* assets.css — 資産一覧(資産情報タブ)と、資産を押したときに下から出る詳細シート、絞り込み・並び替えのシート */
+.as .scr-body{background:#fff;padding-bottom:28px}
 .as-head .scr-title{height:44px;padding-top:11px;font-size:13.5px}
 
 /* ---- 資産総額・評価損益 ---- */
@@ -18,31 +18,55 @@
 .as-pl{margin:4.5px -1px 0 0;height:22px;line-height:22px;text-align:right;font-size:17px;white-space:nowrap}
 
 /* 絞り込み・並び替えのボタン */
-/* 長い文言(絞り込み(外国債券) など)でも折り返さず、狭い画面では横に動かして見る */
-.as-tools{display:flex;gap:8px;padding:10px 16px 0;overflow-x:auto;scrollbar-width:none}
-.as-tools::-webkit-scrollbar{display:none}
+/* 長い並び替えの名前(評価損益の少ない順 など)が狭い画面で入りきらないときは、隠さずに次の行へ送る */
+.as-tools{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 0}
 .as-tool{flex:none;white-space:nowrap;height:31px;padding:0 6.25px;border-color:#e0e0e0;border-radius:7px;font-size:13px;letter-spacing:.01em}
 .as-tool:first-child{padding:0 7.5px}
 .as-tool .ic{width:20px;height:20px;margin:0 -1px 0 -2px}
-.as-tool.on{color:var(--red);border-color:#f0c4b8}
+.as-tool.on{color:var(--red);border-color:#f0c4b8;background:#fff8f6}
+.as-tool.on:active{background:#fbe9e4}
+/* 絞り込みの条件の数(下のタブのお知らせの数と同じ形) */
+.as-badge{min-width:17px;height:17px;margin:0 -1px 0 3px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center;letter-spacing:0}
+
+/* 絞り込んでいるときの件数と合計 */
+.as-res{margin:12px 16px 0;padding:10px 12px 9px;border-radius:10px;background:#f5f5f5}
+/* 件数の文字と「条件をクリア」は、文字の下の線をそろえる(件数の数字だけ大きいので、真ん中でそろえると上下にずれる) */
+.as-res-hd{display:flex;align-items:baseline;justify-content:space-between;min-height:24px;font-size:13px;line-height:24px;color:var(--ink2)}
+.as-res-hd b{margin:0 1px;font-size:16px;font-weight:700;color:var(--ink)}
+.as-clear{height:24px;margin-right:-4px;padding:0 4px;font-size:13px;font-weight:700;line-height:24px;color:var(--red)}
+.as-clear:active{opacity:.55;filter:none}
+/* 選んでいる条件の札(× で、その条件だけを外す) */
+.as-conds{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.as-cond{display:inline-flex;align-items:center;gap:2px;height:28px;padding:0 6px 0 11px;border:1px solid #f0c4b8;border-radius:14px;background:#fff;color:var(--red);font-size:13px;font-weight:700;white-space:nowrap;transition:background-color .12s}
+.as-cond:active{background:#fbe9e4;filter:none}
+.as-cond .ic{width:16px;height:16px}
+.as-res.none{padding-bottom:12px}
+.as-res-sum{margin:8px 0 0;padding-top:6px;border-top:1px solid #e6e6e6}
+.as-res-sum div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-height:24px}
+.as-res-sum dt{flex:none;font-size:12.5px;color:var(--sub)}
+.as-res-sum dd{margin:0;font-size:15px;font-weight:700;text-align:right;white-space:nowrap}
+.as-res-sum dd small{margin-left:1px;font-size:13px;font-weight:400}
+.as-res-sum dd.dn,.as-res-sum dd.up{font-weight:400}
+.as-res + .as-list{padding-top:12px}
 
 /* ---- 資産の帯カード ---- */
 .as-list{display:flex;flex-direction:column;gap:7px;padding:16px 16px 0}
-.as-card{display:grid;grid-template-rows:24px 24px 32px 23px;height:118px;padding:8px 6.5px 7px 8.5px;box-shadow:0 1px 4px rgba(0,0,0,.22),0 3px 7px rgba(0,0,0,.14)}
+.as-card{display:grid;grid-template-rows:24px 24px 32px 23px;height:118px;padding:8px 6.5px 7px 8.5px;box-shadow:0 1px 4px rgba(0,0,0,.22),0 3px 7px rgba(0,0,0,.14);transition:filter .12s ease,transform .12s ease}
+.as-card:active{filter:brightness(.95);transform:scale(.985)}
 .as-card>div{display:flex;align-items:center;min-width:0}
 .as-card .pill{height:24px;padding:2px 6px 0;font-size:13px;border-radius:12px;background:rgba(255,255,255,.75)}
 .as-card .cd{margin-left:9px;font-size:15px}
-/* 伏せ字の〇は、参考画像どおり丸どうしが接するくらいに詰め、線を淡く見せる */
-.as-card .cd.ph{font-size:15.3px;font-weight:300;letter-spacing:-2px;position:relative;top:1px;opacity:.7}
 .as-card .bk{margin-left:auto;padding:2px 6.5px 0}
 .as-card .mn{margin:0 .5px 0 4.5px;width:24.5px;justify-content:center;padding:2px 0 0}
+/* NISA口座の資産は、種類の札のとなりに「NISA」の札 */
+.as-card .ns{margin-left:6px;padding:2px 7px 0;font-size:12px;letter-spacing:.04em;color:var(--red);font-weight:700}
 /* コードのない資産(債券など)は、参考画像どおり札が少し横に大きい */
 .as-card.nocode .pill{padding:2px 8.5px 0}
+.as-card.nocode .ns{padding:2px 7px 0}
 .as-card.nocode .mn{width:28.5px;margin-left:4px;padding:2px 0 0}
 .as-card .r2,.as-card .r3,.as-card .r4{justify-content:space-between;padding-right:1px}
 .as-card .r3{position:relative;top:-1px}
-.as-card .nm{font-size:15.3px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.as-card .nm.ph{position:relative;top:1.5px;font-weight:300;font-size:15.3px;letter-spacing:-1.9px;padding-right:2px;opacity:.75}
+.as-card .nm{min-width:0;font-size:15.3px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .as-card .qt{font-size:15px;flex:none;margin-left:8px}
 .as-card .pr{font-size:16px;white-space:nowrap}
 .as-card .pr small{font-size:14.5px;margin-left:2px}
@@ -51,41 +75,92 @@
 .as-card .vl{font-size:16.2px;font-weight:700;white-space:nowrap}
 .as-card .vl small{font-size:15px;font-weight:400;margin-left:1px}
 .as-card .r4{justify-content:flex-end;font-size:15.3px;white-space:nowrap;margin-top:-1px}
-.as-none{padding:24px 0;text-align:center;color:var(--sub);font-size:14px}
+/* 幅320pxでは、長い銘柄名(米国国債 4.25% 2034/11/15 など)が最後まで見えるよう、名前だけ少し小さく */
+@media (max-width:350px){.as-card .nm{font-size:14px;letter-spacing:-.01em}}
+
+/* 当てはまる資産がないとき */
+.as-empty{display:flex;flex-direction:column;align-items:center;padding:32px 12px 12px;text-align:center}
+.as-empty-ic{width:64px;height:64px;border-radius:50%;background:#f3f3f3;display:flex;align-items:center;justify-content:center;color:#a0a0a0}
+.as-empty-ic .ic{width:30px;height:30px}
+.as-empty .t{margin-top:14px;font-size:15px;font-weight:700}
+.as-empty .s{margin-top:6px;font-size:13px;line-height:1.65;color:var(--sub)}
+.as-empty .btn{margin-top:18px;width:auto;height:40px;padding:0 22px;font-size:14px}
+
+/* ---- 資産の内訳 ---- */
+.as-mix{margin:30px 16px 0}
+.as-mix-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.as-mix-hd h2{font-size:17px;font-weight:700;white-space:nowrap}
+.as-mix-hd h2 small{margin-left:6px;font-size:13px;font-weight:400;color:var(--sub)}
+/* 種類別・口座別の切り替え(灰色の溝の中で、選んでいる方だけ白く浮かせる) */
+.as-seg{flex:none;display:flex;padding:2px;border-radius:8px;background:#efefef}
+.as-seg button{height:28px;padding:0 11px;border-radius:6px;font-size:13px;color:var(--sub);white-space:nowrap;transition:background-color .12s,color .12s}
+.as-seg button:active{color:var(--ink);filter:none}
+.as-seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.as-mix-bar{display:flex;gap:2px;height:12px;margin-top:12px;border-radius:6px;overflow:hidden}
+.as-mix-bar i{min-width:3px}
+.as-mix-list{margin-top:6px}
+.as-mix-list li+li{border-top:1px solid #ececec}
+.as-mix-list button{display:flex;align-items:center;gap:7px;width:100%;height:48px;padding:0 0 0 2px;font-size:14px;text-align:left;transition:background-color .12s}
+.as-mix-list button:active{background:#f6f6f6;filter:none}
+.as-mix-list i{flex:none;width:10px;height:10px;border-radius:3px}
+.as-mix-list .k{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.as-mix-list .k small{margin-left:6px;font-size:12px;color:var(--sub)}
+.as-mix-list .v{white-space:nowrap}
+.as-mix-list .v small{margin-left:1px;font-size:12.5px}
+.as-mix-list .p{flex:none;width:46px;text-align:right;font-weight:700}
+.as-mix-list .ic{width:18px;height:18px;margin-left:-2px;color:#aaa}
+@media (max-width:350px){.as-mix-list button{gap:5px;font-size:13px}.as-mix-list .p{width:42px}}
+
+/* 計算のしかたなどの注意書きと、連携サービスへの入口 */
+.as-note{margin:26px 16px 0}
+.as-note li{position:relative;padding-left:1.1em;font-size:12px;line-height:1.7;color:var(--sub)}
+.as-note li+li{margin-top:4px}
+.as-note li::before{content:"※";position:absolute;left:0}
+.as-acct{display:flex;align-items:center;justify-content:space-between;height:48px;margin-top:16px;padding:0 10px 0 14px;border:1px solid #e3e3e3;border-radius:10px;font-size:14px;font-weight:700;transition:background-color .12s}
+.as-acct:active{background:#f5f5f5;filter:none}
+.as-acct .ic{width:20px;height:20px;color:#999}
 
 /* ---- 詳しい中身のシート ---- */
 /* 低い画面では上の題「資産一覧」の下から出す(入りきらない分は中身が縦に動く) */
 .as-sheet{height:599.5px;max-height:calc(100% - var(--top) - 44px);box-shadow:0 -1px 3px rgba(0,0,0,.1)}
 .as .sheet-grip{height:22px}
 .as .sheet-grip::before{width:33px;height:3px;background:#8e8e8e}
+/* 詳細シートの上にさらにシート(外部サイトへの確認など)を開いたときは、詳細シートごと暗くする */
+.as .as-sheet ~ .sheet-dim{z-index:32}
+.as .as-sheet ~ .sheet{z-index:33}
 /* シートを出している間は、参考画像どおり後ろの一覧が少し上にずれる */
 .as:has(.as-sheet) .as-head,.as:has(.as-sheet) .as-body{transform:translateY(-4.5px)}
-.as-sh-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;padding:6.5px 16px 36px}
+.as-sh-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;padding:6.5px 16px 0}
 .as-sh-body>*{flex:none}
 .as-sh-body::-webkit-scrollbar{display:none}
 .as-sh-tags{display:flex;align-items:center;margin-right:-1px}
 .as-sh-tags .pill{height:24.5px;padding:0 6px 0 7px;font-size:13.4px;border-radius:12px;background:#e8e8e8;color:#333}
 .as-sh-tags .cd{margin-left:6px;font-size:13px;color:#333}
 .as-sh-tags .bk{margin-left:auto}
+.as-sh-tags .ns{margin-left:6px;padding:0 7px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--red)}
 .as-sh-tags .bk+.pill{margin-left:2px}
 .as-sh-name{margin-top:7px;font-size:19px;font-weight:700;line-height:26px;letter-spacing:.01em}
 .as-sh-links{display:flex;flex-wrap:wrap;gap:8px 7.75px;margin:10.5px 0 0 .5px}
-.as-ext{display:inline-flex;align-items:center;gap:2.5px;height:30.5px;padding:0 4.5px 0 7.5px;border:1px solid #dedede;border-radius:7px;background:#fff;font-size:13.3px;font-weight:700;white-space:nowrap;box-shadow:0 1px 1px rgba(0,0,0,.07)}
+.as-ext{display:inline-flex;align-items:center;gap:2.5px;height:30.5px;padding:0 4.5px 0 7.5px;border:1px solid #dedede;border-radius:7px;background:#fff;font-size:13.3px;font-weight:700;white-space:nowrap;box-shadow:0 1px 1px rgba(0,0,0,.07);transition:background-color .12s}
+.as-ext:active{background:#efefef;filter:none}
 .as-ext .ic{width:18px;height:18px}
 .as-ext+.as-ext{gap:1px}
 /* 狭い画面では、外部リンクの2つのボタンが1行に入るよう文字を少し小さく */
 @media (max-width:350px){.as-ext{font-size:12px;padding:0 4px 0 6.5px}}
-.as-sh-hd{display:flex;align-items:center;justify-content:space-between;margin-top:16.5px;height:20px}
-.as-sh-hd h3{font-size:13.5px;font-weight:700}
-.as-sh-hd .tm{font-size:12.5px;letter-spacing:.5px;margin-right:-.5px;color:#808080}
+.as-sh-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16.5px;height:20px}
+.as-sh-hd h3{font-size:13.5px;font-weight:700;white-space:nowrap}
+.as-sh-hd .tm{font-size:12.5px;letter-spacing:.5px;margin-right:-.5px;color:#808080;white-space:nowrap}
 .as-sh-price{position:relative;margin-top:4.5px;height:81.5px;border-radius:9px;background:#f2f2f2}
 .as-chart{position:absolute;left:10px;top:12px}
+/* 過去1か月の折れ線のときの、期間の札(折れ線の下) */
+.as-span{position:absolute;left:12px;bottom:7px;font-size:10.5px;line-height:14px;color:#8a8a8a}
 .as-sh-price .pv{position:absolute;right:10.5px;top:17px;text-align:right;white-space:nowrap}
 .as-sh-price .pv b{display:block;font-size:17px;font-weight:700;line-height:24px;color:#111}
 .as-sh-price .pv>span{display:block;font-size:15px;line-height:24px;margin-right:.5px}
 .as-sh-price .pv b .w{margin-left:3px}
 .as-sh-rt{display:flex;align-items:center;gap:4px;margin-top:16px;height:20px;font-size:13.4px;font-weight:700}
-.as-rt-info{display:flex;color:#333}
+.as-rt-info{display:flex;color:#333;padding:2px;margin:-2px}
+.as-rt-info:active{opacity:.55;filter:none}
 .as-rt-info .ic{width:16px;height:16px}
 .as-sh-rows{margin:0 -1px 0 0}
 .as-sh-rows div{display:flex;align-items:center;justify-content:space-between;height:39.6px;border-bottom:1px solid #e6e6e6}
@@ -94,24 +169,60 @@
 .as-sh-rows dd{margin:0;font-size:16.5px;color:#1a1a1a;white-space:nowrap}
 .as-sh-rows dd small{font-size:16.5px;margin-left:2px}
 .as-sh-rows dd small.w{margin-left:3.5px}
-.as-sh-btns{display:grid;grid-template-columns:1fr 1fr;gap:15.5px;margin-top:auto;padding-top:16px}
+/* 債券・投資信託の情報(文字の値なので、評価金額の表より少し小さく。長いときは折り返す) */
+.as-sh-ih{margin-top:20px}
+.as-sh-info div{height:auto;min-height:39.6px;gap:12px;padding:6px 0}
+.as-sh-info dt{flex:none}
+.as-sh-info dd{font-size:14.5px;line-height:1.5;white-space:normal;text-align:right;overflow-wrap:anywhere}
+/* 押してほかの画面へ移る行(ファンドの組入銘柄など)。押している間は行を薄い灰色にする */
+.as-sh-lks{margin:0 -1px 0 0}
+.as-sh-lks li+li{border-top:1px solid #e6e6e6}
+.as-sh-lks a,.as-sh-lks li>div{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 -8px;padding:5px 4px 5px 8.5px;border-radius:8px;font-size:14.5px;line-height:1.5;color:#1a1a1a;transition:background-color .12s}
+.as-sh-lks a:active{background:#f3f3f3;filter:none}
+.as-sh-lks .k{flex:1;min-width:0;overflow-wrap:anywhere}
+.as-sh-lks .v{flex:none;font-size:13px;color:#808080;letter-spacing:.02em}
+.as-sh-lks li>div .v{margin-right:4px}
+.as-sh-lks .ic{flex:none;width:18px;height:18px;color:#aaa}
+/* 閉じる・マーケット情報へ: 中身が長いときも下に出したまま(中身はボタンの裏を通って縦に動く) */
+.as-sh-btns{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:15.5px;margin:auto -16px 0;padding:16px 16px 36px;background:#fff;transition:box-shadow .15s}
+.as-sh-btns.stuck{box-shadow:0 -1px 0 #e6e6e6}
 .as-sh-btns .btn{height:47px;font-size:15px;padding-bottom:3px;box-shadow:0 1px 1px rgba(0,0,0,.07)}
 .as-sh-btns .btn-white{border-color:#dcdcdc}
+@media (max-width:350px){.as-sh-btns .btn{letter-spacing:.01em}}
 
 /* 値上がり=赤、値下がり=青 の文字 */
 .as .up{color:var(--up)}
 .as .dn{color:#1d5fc9}
 
-/* シートを閉じるときに下げる */
-.as .sheet.out{transform:translateY(100%);transition:transform .18s ease-in}
-.as .sheet-dim.out{opacity:0;transition:opacity .18s ease-in}
-
-/* ---- 絞り込み・並び替えを選ぶシート ---- */
-.as-pick{z-index:41}
-.as-pick-dim{z-index:40}
-.as-pick-hd{padding:2px 16px 10px;font-size:15px;font-weight:700}
+/* ---- 絞り込み・並び替え・説明のシート(ui.js の openSheet で出す) ---- */
+.as-pick-hd{flex:none;padding:2px 16px 10px;font-size:15px;font-weight:700}
+.as-pick-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.as-pick-body::-webkit-scrollbar{display:none}
 .as-pick-list{border-top:1px solid #ececec}
-.as-pick-list button{display:flex;align-items:center;justify-content:space-between;width:100%;height:48px;padding:0 16px;font-size:15px;border-bottom:1px solid #ececec;text-align:left}
+.as-pick-list button{display:flex;align-items:center;justify-content:space-between;width:100%;height:48px;padding:0 16px;font-size:15px;border-bottom:1px solid #ececec;text-align:left;transition:background-color .12s}
+.as-pick-list button:active{background:#f5f5f5;filter:none}
 .as-pick-list button.on{color:var(--red);font-weight:700}
 .as-check{width:22px;height:22px}
-.as-pick-ft{padding:16px 16px calc(var(--bot) + 6px)}
+.as-pick-ft{flex:none;padding:16px 16px calc(var(--bot) + 6px)}
+.as-pick-ft.two{display:grid;grid-template-columns:1fr 1.35fr;gap:10px}
+.as-pick-ft.two .btn{letter-spacing:.02em}
+
+/* 絞り込み: 札を選ぶ */
+.as-flt .as-pick-body{padding:0 16px 4px;border-top:1px solid #ececec}
+.as-flt-h{margin-top:14px;font-size:13px;font-weight:700;color:var(--ink2)}
+.as-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.as-chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 13px;border:1px solid #d9d9d9;border-radius:18px;background:#fff;font-size:14px;white-space:nowrap;transition:background-color .12s,border-color .12s}
+.as-chip .n{min-width:1em;font-size:12px;color:var(--sub);text-align:center}
+.as-chip:active{background:#f3f3f3;filter:none}
+.as-chip.on{border-color:var(--red);background:#fff4f1;color:var(--red);font-weight:700}
+.as-chip.on .n{color:var(--red)}
+.as-chip.zero:not(.on){color:#9a9a9a}
+
+/* 資産一覧とは */
+.as-about-body{padding:0 16px 4px;border-top:1px solid #ececec}
+.as-about-body p{margin-top:12px;font-size:14px;line-height:1.75}
+.as-about-body dl{margin:8px 0 0}
+.as-about-body dl div{padding:10px 0;border-bottom:1px solid #ececec}
+.as-about-body dl div:last-child{border-bottom:0}
+.as-about-body dt{font-size:13.5px;font-weight:700}
+.as-about-body dd{margin:3px 0 0;font-size:13px;line-height:1.7;color:var(--ink2)}

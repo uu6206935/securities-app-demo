@@ -1,43 +1,187 @@
 /* welcome.css — はじめの画面・ログイン・新規登録(下のタブなし。灰色の地) */
-.wl{background:#f3f3f3;color:#111}
+.wl{background:#f3f3f3;color:#111;--wl-ok:#12902f;--wl-err:#c8102e;--wl-tint:#fdece7}
 /* 縦に動く部分にも地の色を付ける(低い画面で動かしたとき、main.js がステータスバーの所に同じ色の帯を重ねる) */
 .wl .scr-body{background:#f3f3f3}
-/* 太字は参考(ヒラギノの太字)の黒さに合わせて少し太く。入っている Noto Sans JP は 700 と 800 の間の太さを出せないので、
-   白いボタンは 800、「パスキー認証」は 700 に細い縁取りを足して中間の太さにする(赤いボタンの白い字は 700 のままで合っている) */
-.wl-welcome .btn-white{font-weight:800}
+/* 太字は参考(ヒラギノの太字)の黒さに合わせて少し太く。入っている Noto Sans JP は 700 より太くすると 900 になってしまうので、
+   700 に細い縁取りを足して中間の太さにする(赤いボタンの白い字は 700 のままで合っている) */
+.wl-welcome .btn-white{-webkit-text-stroke:.35px currentColor}
 .wl-pk{font-weight:700;-webkit-text-stroke:.15px currentColor}
 
-/* ---- はじめの画面 ---- */
-.wl-hero{width:206px;height:130px;margin:186px auto 0}
+/* 押したときの手ごたえ(ボタンは少し暗く、文字のリンクは薄く。base.css の共通の反応より、こちらが勝つ) */
+.wl .btn-red:active:not(:disabled){background:#b42a08}
+.wl .btn-white:active:not(:disabled){background:#ebebeb}
+.wl-sub a:active,.wl-trouble:active,.wl-pks-help:active,.wl-help-go:active,.wl-help-faq:active,.wl-tel-no:active{opacity:.5}
+.wl-back:active,.wl-x:active{background:rgba(0,0,0,.08)}
+
+/* ---- はじめの画面・ログイン ----
+   上の余白は参考(高さ812px)どおり。低い画面では、中身が収まるまで上の余白だけを縮める */
+.wl-welcome .scr-body,.wl-login .scr-body{display:flex;flex-direction:column}
+.wl-welcome .scr-body>*,.wl-login .scr-body>*{flex:none}
+.wl-welcome .scr-body::before{content:"";flex:0 1 186px;min-height:40px}
+.wl-login .scr-body::before{content:"";flex:0 1 176.5px;min-height:40px}
+.wl-welcome .scr-body::after,.wl-login .scr-body::after{content:"";flex:none;height:24px}
+.wl-hero{display:block;width:206px;height:130px;margin:0 auto}
 .wl-lead{margin-top:47px;font-size:21px;line-height:27.5px;font-weight:700;text-align:center;letter-spacing:0}
 .wl-acts{display:flex;flex-direction:column;gap:16px;padding:0 16px;margin-top:23px}
 .wl .btn{padding-bottom:2px}
 
 /* ---- ログイン ---- */
-.wl-title{margin-top:176.5px;font-size:21px;line-height:32px;font-weight:700;text-align:center}
+.wl-title{font-size:21px;line-height:32px;font-weight:700;text-align:center}
 .wl-card{margin:14.5px 15px 0;padding:20px 15px 17px;background:#fff;border-radius:9px;text-align:center}
 .wl-ics{display:flex;justify-content:center;gap:25px;color:#363636}
-.wl-ic{width:46px;height:46px;overflow:visible;transition:color .2s}
-.wl-pk{margin-top:18.5px;font-size:15.5px;line-height:22px}
+.wl-ic{width:46px;height:46px;overflow:visible;transition:color .25s}
+.wl-pk{margin-top:18.5px;font-size:15.5px;line-height:22px;transition:color .25s}
 .wl-card .btn{height:47px;margin-top:16.5px;padding-bottom:3px}
 .wl-sub{margin-top:14px;font-size:13.5px;line-height:20px;font-weight:500}
-.wl-sub a{color:var(--link);font-weight:800;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(26,67,200,.7);text-underline-offset:.5px;-webkit-text-stroke:.15px currentColor}
+.wl-sub a{color:var(--link);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(26,67,200,.7);text-underline-offset:.5px;-webkit-text-stroke:.35px currentColor}
+/* 文中の短いリンク(「こちら」「ログイン」)は、見た目はそのままで押せる範囲だけを上下左右に広げる(高さ約45px)。
+   文中の要素なので、上下の余白は行の高さを変えない。左右の余白は同じだけ負の外側の余白で打ち消す */
+.wl-sub a{padding:13px 8px;margin:0 -8px}
 
-/* ログインを押したあとの見本の演出:指紋と顔の枠が赤く光る */
+/* 失敗・キャンセルの一言(赤い字と印) */
+.wl-err{display:flex;align-items:flex-start;justify-content:center;gap:5px;margin-top:6px;font-size:13px;line-height:19px;font-weight:500;color:var(--wl-err);text-align:left}
+.wl-err:empty{display:none}
+.wl-err .ic{width:16px;height:16px;margin-top:1.5px}
+.wl-err span{min-width:0}
+
+/* ボタンの中の回る印(処理中) */
+.wl-spin{display:none;flex:none;width:16px;height:16px;margin-right:8px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:wlSpin .8s linear infinite}
+.is-auth .wl-go .wl-spin,.is-busy .wl-spin{display:inline-block}
+@keyframes wlSpin{to{transform:rotate(360deg)}}
+
+/* 認証中:指紋と顔の枠が赤く光る → 完了:緑 */
 .wl-card .btn:disabled{opacity:1;cursor:default}
 .is-auth .wl-sub a{pointer-events:none}
-.is-auth .wl-ic{color:var(--red);animation:wlGlow .5s ease-in-out infinite alternate}
-.is-auth .wl-face{animation-delay:.25s}
+.is-auth .wl-ic{color:var(--red);animation:wlGlow .6s ease-in-out infinite alternate}
+.is-auth .wl-face{animation-delay:.3s}
 .is-auth .wl-pk{color:var(--red)}
-.is-done .wl-ic{animation:none;color:var(--green)}
-.is-done .wl-pk{color:var(--green)}
+.is-done .wl-ic{animation:none;color:var(--wl-ok)}
+.is-done .wl-pk{color:var(--wl-ok)}
 @keyframes wlGlow{from{filter:drop-shadow(0 0 0 rgba(215,51,11,0));transform:scale(1)}to{filter:drop-shadow(0 0 6px rgba(215,51,11,.55));transform:scale(1.06)}}
-@media (prefers-reduced-motion:reduce){.is-auth .wl-ic{animation:none}}
 
-/* ---- 新規登録(見本) ---- */
-.wl-head{position:relative;display:flex;align-items:center;justify-content:center;height:calc(var(--top) + 48px);background:#f3f3f3}
+/* 失敗したあとに出す「ログインできない方」 */
+/* 上下の余白を広げて高さ44px(押しやすく)。字の位置は前と同じになるよう、上の外側の余白を減らす */
+.wl-trouble{display:flex;align-items:center;gap:1px;margin:10px auto 0;padding:12px 6px 12px 10px;font-size:13.5px;line-height:20px;font-weight:700;color:var(--link)}
+.wl-trouble .ic{width:16px;height:16px}
+.wl-trouble[hidden]{display:none}
+
+/* ---- 下から出すシート(共通) ---- */
+/* シートの上にもう1枚重ねたとき(ログインできない方へ → 電話・外部サイトの確認)は、下のシートも暗くする。
+   base.css では暗い地とシートの重なりの順が1組分しかないため、2枚目・3枚目の組を順に上へ重ねる */
+.wl>.sheet~.sheet-dim{z-index:32}
+.wl>.sheet~.sheet{z-index:33}
+.wl>.sheet~.sheet~.sheet-dim{z-index:34}
+.wl>.sheet~.sheet~.sheet{z-index:35}
+.wl-x{flex:none;position:relative;width:30px;height:30px;border-radius:50%;background:#efefef;color:#555;display:flex;align-items:center;justify-content:center}
+.wl-x .ic{width:17px;height:17px}
+/* ✕ は見た目30pxのまま、押せる範囲を周りに7pxずつ広げる(44px) */
+.wl-x::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+
+/* パスキー認証のシート(端末の認証画面に当たるもの) */
+/* 低い画面でも、キャンセルまで画面の中に収める(共通のシートの高さの上限より高くしてよい。それでも入らなければ中を縦に動かす) */
+.wl-pks{max-height:calc(100% - var(--top) - 8px);overflow-y:auto;padding:0 20px calc(var(--bot) + 10px)}
+.wl-pks .sheet-grip{position:sticky;top:0;margin:0 -20px;background:#fff;z-index:1}
+.wl-pks-hd{display:flex;align-items:center;gap:12px;padding-top:2px}
+.wl-pks-hd>div{flex:1;min-width:0}
+.wl-pks-hd h2{font-size:17px;line-height:24px;font-weight:700}
+.wl-pks-hd p{font-size:12.5px;line-height:18px;color:var(--sub)}
+.wl-badge{flex:none;width:40px;height:40px;border-radius:11px;background:var(--wl-tint);color:var(--red);display:flex;align-items:center;justify-content:center}
+.wl-badge .ic{width:24px;height:24px}
+.wl-pks-lead{margin-top:12px;font-size:13.5px;line-height:21px;color:var(--ink2)}
+.wl-acct{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 14px;border-radius:10px;background:#f5f5f5;text-align:left}
+.wl-acct>.ic{width:32px;height:32px;padding:6px;border-radius:50%;background:#fff;color:#555}
+.wl-acct b{display:block;font-size:14.5px;line-height:20px}
+.wl-acct span{display:block;font-size:12px;line-height:17px;color:var(--sub)}
+.wl-pks-st{display:flex;flex-direction:column;align-items:center;padding:18px 0 16px}
+.wl-pks-st p{margin-top:10px;font-size:13.5px;line-height:20px;font-weight:500;color:var(--ink2);transition:color .2s}
+@media (max-height:640px){
+  .wl-pks-lead{margin-top:8px}
+  .wl-acct{margin-top:8px;padding:8px 12px}
+  .wl-pks-st{padding:10px 0 10px}
+  .wl-pks .wl-pks-help{margin-top:0;padding-top:8px}
+}
+/* 高さ43px。字の位置とシートの高さが前と変わらないよう、上下の外側の余白で打ち消す */
+.wl-pks-help{display:block;margin:2px auto -6px;padding:12px 10px;font-size:13px;line-height:19px;font-weight:700;color:var(--link)}
+/* 顔認証の読み取りの絵:枠が赤く明滅し、線が上下に動く → 認証できたら緑のチェックを描く */
+.wl-scan{width:60px;height:60px;overflow:visible;color:#363636;animation:wlTint .55s ease-in-out infinite alternate}
+.wl-scan .fc,.wl-scan .ln{transition:opacity .15s}
+.wl-scan .ln{fill:var(--red);opacity:.8;animation:wlScan 1.1s ease-in-out infinite alternate}
+.wl-scan .ck{stroke-dasharray:42;stroke-dashoffset:42;opacity:0}
+.is-ok .wl-scan{animation:none;color:var(--wl-ok)}
+.is-ok .wl-scan .fc,.is-ok .wl-scan .ln{opacity:0}
+.is-ok .wl-scan .ck{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .35s ease-out .05s}
+.is-ok .wl-pks-st p{color:var(--wl-ok)}
+@keyframes wlTint{from{color:#363636}to{color:var(--red)}}
+@keyframes wlScan{from{transform:translateY(0)}to{transform:translateY(43px)}}
+
+/* 読み物のシート(ログインできない方へ・規約の本文) */
+.wl-rd{max-height:calc(100% - var(--top) - 24px)}
+.wl-rd-hd{flex:none;position:relative;display:flex;align-items:center;justify-content:center;padding:0 52px 12px;border-bottom:1px solid #ececec}
+.wl-rd-hd h2{font-size:16px;line-height:24px;font-weight:700;text-align:center}
+.wl-rd-hd .wl-x{position:absolute;right:14px;top:-3px}
+.wl-rd-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 20px;scrollbar-width:thin}
+.wl-rd-ft{flex:none;padding:10px 16px calc(var(--bot) + 8px);border-top:1px solid #ececec}
+/* 規約の本文:最後まで読んだかの一言(閉じるの上) */
+.wl-rd-prog{display:flex;align-items:center;justify-content:center;gap:3px;margin:-2px 0 8px;font-size:12px;line-height:18px;font-weight:500;color:var(--sub)}
+.wl-rd-prog .ic{width:15px;height:15px}
+.wl-rd-prog:not(.on) .ic{animation:wlNudge 1.2s ease-in-out infinite}
+.wl-rd-prog.on{color:var(--wl-ok)}
+@keyframes wlNudge{50%{transform:translateY(2px)}}
+
+/* ログインできない方へ:押すと答えが開く質問の並び */
+.wl-faq li{border-bottom:1px solid #ececec}
+.wl-faq-q{display:flex;align-items:center;gap:8px;width:100%;padding:14px 0;text-align:left;font-size:14.5px;line-height:21px;font-weight:700}
+.wl-faq-q span{flex:1;min-width:0}
+.wl-faq-q .ic{width:20px;height:20px;color:#8a8a8a;transition:transform .2s}
+.wl-faq-q[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.wl-faq-q:active{opacity:.6}
+.wl-faq-a{padding:0 0 14px}
+.wl-faq-a[hidden]{display:none}
+.wl-faq-a p{font-size:13.5px;line-height:21px;color:var(--ink2)}
+.wl-faq-a p+p{margin-top:6px}
+/* 答えの中のリンク・電話番号・よくあるご質問も、上下に余白を足して押せる範囲を広げ、外側の余白で字の位置を保つ */
+.wl-help-go{display:inline-flex;align-items:center;gap:2px;margin:-2px 0 -12px;padding:12px 0;font-size:13.5px;line-height:20px;font-weight:700;color:var(--link);text-align:left}
+.wl-help-go .ic{width:16px;height:16px}
+.wl-tel{margin-top:18px;padding:14px 16px;border-radius:10px;background:#f5f5f5}
+.wl-tel h3{font-size:12.5px;line-height:18px;font-weight:500;color:var(--sub)}
+.wl-tel .nm{margin-top:2px;font-size:14.5px;line-height:21px;font-weight:700}
+.wl-tel-no{display:inline-flex;align-items:center;gap:6px;margin:-3px 0 -7px;padding:7px 0;font-size:22px;line-height:30px;font-weight:700;color:var(--link);letter-spacing:.02em}
+.wl-tel-no .ic{width:21px;height:21px}
+.wl-tel .tm{margin-top:2px;font-size:12px;line-height:18px;color:var(--sub)}
+.wl-help-faq{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin:8px 0 -4px;padding:12px 8px;font-size:13.5px;line-height:20px;font-weight:700;color:var(--link)}
+.wl-help-faq .ic{width:16px;height:16px}
+
+/* 電話をかける前の確認 */
+.wl-call{padding:2px 20px calc(var(--bot) + 10px);text-align:center}
+.wl-call h2{font-size:16px;line-height:24px;font-weight:700}
+.wl-call .no{margin-top:8px;font-size:28px;line-height:36px;font-weight:700;letter-spacing:.02em}
+.wl-call .tm{margin-top:6px;font-size:12.5px;line-height:19px;color:var(--sub)}
+.wl-call-btns{display:flex;gap:10px;margin-top:20px}
+.wl-call-btns .btn{flex:1;width:auto;gap:6px}
+.wl-call-btns .ic{width:18px;height:18px}
+
+/* 規約の本文 */
+.wl-doc{height:calc(100% - var(--top) - 24px)}
+.wl-doc-date{margin-top:12px;font-size:12px;line-height:18px;color:var(--sub);text-align:right}
+.wl-doc section{margin-top:16px}
+.wl-doc h3{font-size:14px;line-height:21px;font-weight:700}
+.wl-doc section p{margin-top:4px;font-size:13px;line-height:21px;color:var(--ink2)}
+.wl-doc ol{margin-top:6px;counter-reset:wlo}
+.wl-doc ol li{position:relative;padding-left:26px;font-size:13px;line-height:21px;color:var(--ink2);counter-increment:wlo}
+.wl-doc ol li+li{margin-top:3px}
+.wl-doc ol li::before{content:"(" counter(wlo) ")";position:absolute;left:0;font-variant-numeric:tabular-nums}
+.wl-doc dl{margin:8px 0 0;padding:2px 12px;border-radius:8px;background:#f6f6f6}
+.wl-doc dl div{padding:7px 0;font-size:13px;line-height:20px}
+.wl-doc dl div+div{border-top:1px solid #e9e9e9}
+.wl-doc dt{font-size:11.5px;line-height:17px;color:var(--sub)}
+.wl-doc dd{margin:1px 0 0;color:var(--ink2)}
+.wl-doc-end{margin-top:22px;font-size:13px;line-height:20px;color:var(--ink2);text-align:right}
+
+/* ---- 新規登録 ---- */
+.wl-head{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;height:calc(var(--top) + 48px);background:#f3f3f3;transition:box-shadow .2s}
+.wl-head.is-sc{box-shadow:0 1px 0 rgba(0,0,0,.09)}
 .wl-head h1{font-size:17px;font-weight:700}
-.wl-back{position:absolute;left:6px;bottom:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#333}
+.wl-back{position:absolute;left:6px;bottom:2px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#333}
 .wl-back .ic{width:26px;height:26px}
 .wl-intro{padding:10px 16px 0;font-size:14px;line-height:22px;text-align:center;color:#333}
 .wl-steps{margin:18px 15px 0;padding:6px 16px;background:#fff;border-radius:9px}
@@ -47,4 +191,138 @@
 .wl-steps b{display:block;font-size:15px;line-height:26px}
 .wl-steps p{margin-top:2px;font-size:13px;line-height:20px;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
 .wl-signup .wl-acts{margin-top:24px}
+.wl-btn-ext .ic{width:17px;height:17px;margin-left:5px;color:#777}
+.wl-note{margin:12px 20px 0;font-size:12px;line-height:18px;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
+.wl-env{margin:20px 15px 0;padding:14px 16px;background:#fff;border-radius:9px}
+.wl-env h2{display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;font-weight:700}
+.wl-env h2 .ic{width:18px;height:18px;color:#555}
+.wl-env dl{margin:8px 0 0}
+.wl-env dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13.5px;line-height:20px;border-top:1px solid #f0f0f0}
+.wl-env dt{color:var(--sub)}
+.wl-env dd{margin:0;font-weight:500}
+.wl-env p{margin-top:6px;font-size:12px;line-height:18px;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
 .wl-sub-out{margin:18px 0 28px;text-align:center}
+
+/* 手順の画面(規約・連携・パスキー・完了) */
+.wl-flow .scr-body{padding-bottom:24px}
+.wl-stepper{display:flex;margin:2px 12px 0;padding:10px 0 6px}
+.wl-stepper li{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;line-height:16px;color:#9a9a9a;white-space:nowrap}
+.wl-stepper li+li::before{content:"";position:absolute;top:12px;left:calc(-50% + 20px);right:calc(50% + 20px);height:2px;border-radius:1px;background:#d6d6d6}
+.wl-stepper li.on::before,.wl-stepper li.done::before{background:var(--red)}
+.wl-stepper .no{position:relative;width:26px;height:26px;border-radius:50%;border:2px solid #cfcfcf;background:#f3f3f3;color:#9a9a9a;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.wl-stepper .no .ic{width:15px;height:15px}
+.wl-stepper .on{color:var(--red);font-weight:700}
+.wl-stepper .on .no{border-color:var(--red);background:var(--red);color:#fff}
+.wl-stepper .done{color:var(--ink2)}
+.wl-stepper .done .no{border-color:var(--red);background:#fff;color:var(--red)}
+.wl-h{margin:14px 20px 0;font-size:20px;line-height:28px;font-weight:700}
+.wl-p{margin:6px 20px 0;font-size:14px;line-height:22px;color:var(--ink2)}
+.wl-flow .wl-err{justify-content:flex-start;margin:14px 20px 0}
+.wl-foot{flex:none;padding:12px 16px calc(var(--bot) + 6px);background:#f3f3f3;box-shadow:0 -1px 0 rgba(0,0,0,.07)}
+.wl-foot .btn{height:48px}
+/* 押せないボタンは base.css の決まり(薄くする)のまま。処理中(回る印)のときだけは濃いままにする */
+.wl .btn.is-busy:disabled{opacity:1}
+
+/* 手順1 規約等の確認 */
+.wl-docs{margin:18px 15px 0;background:#fff;border-radius:9px;overflow:hidden}
+.wl-docs li+li{border-top:1px solid #efefef}
+.wl-docs button{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:10px 10px 10px 14px;text-align:left}
+.wl-docs button:active{background:#f4f4f4}
+/* 角を丸めて切り取っている入れ物なので、キーボードで選んだときの枠は内側に描く(外に描くと上の辺しか見えない) */
+.wl-docs button:focus-visible{outline-offset:-3px;border-radius:9px}
+.wl-docs .dc{width:22px;height:22px;color:#666}
+.wl-docs .t{flex:1;min-width:0;font-size:14.5px;line-height:20px;font-weight:500}
+.wl-docs .rd{display:flex;align-items:center;gap:2px;margin-top:2px;font-size:11.5px;line-height:16px;font-weight:400;color:#9a9a9a}
+.wl-docs .rd.on{color:var(--wl-ok);font-weight:500}
+.wl-docs .rd .ic{width:14px;height:14px}
+.wl-docs .cv{width:18px;height:18px;color:#aaa}
+/* 同意のチェックの上の案内。まだ読んでいない書面があるのにチェックしようとしたら、赤く理由を出す */
+.wl-hint{display:flex;align-items:flex-start;gap:5px;margin:12px 20px 0;font-size:12.5px;line-height:19px;color:var(--sub)}
+.wl-hint .ic{width:16px;height:16px;margin-top:1.5px}
+.wl-hint span{min-width:0;word-break:auto-phrase}
+.wl-hint.is-warn{color:var(--wl-err);font-weight:500;animation:wlShake .32s ease}
+@keyframes wlShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.wl-agree{display:flex;align-items:center;gap:10px;width:calc(100% - 30px);margin:14px 15px 0;padding:14px;background:#fff;border-radius:9px;text-align:left;font-size:14.5px;line-height:21px;font-weight:700}
+.wl-agree:active{background:#f7f7f7}
+.wl-agree .box{flex:none;width:24px;height:24px;border-radius:6px;border:2px solid #bdbdbd;display:flex;align-items:center;justify-content:center;color:#fff;transition:background-color .15s,border-color .15s}
+.wl-agree .box .ic{width:18px;height:18px;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+.wl-agree[aria-checked="true"] .box{background:var(--red);border-color:var(--red)}
+.wl-agree[aria-checked="true"] .box .ic{opacity:1;transform:none}
+/* まだ同意できないとき:文字と枠を薄くする(押すと理由を出すので、押せる形のまま) */
+.wl-agree[aria-disabled="true"]{color:#a3a3a3;cursor:default}
+.wl-agree[aria-disabled="true"] .box{border-color:#dcdcdc;background:#f6f6f6}
+.wl-agree[aria-disabled="true"]:active{background:#fff}
+.wl-hint:not([hidden])+.wl-agree{margin-top:8px}
+
+/* 手順2 口座の連携 */
+.wl-link-vis{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
+.wl-link-vis .tile{width:76px;height:76px;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.wl-link-vis .dp{background:var(--red);color:#fff;font-size:15px;letter-spacing:.02em}
+.wl-link-vis .ot{background:#fff;color:var(--red);font-size:11.5px;line-height:15px}
+.wl-link-vis .ar{width:36px;height:36px;border-radius:50%;background:#fff;color:#777;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.wl-link-vis .ar.on{background:var(--wl-ok);color:#fff}
+.wl-link-vis .ar .ic{width:20px;height:20px}
+.wl-bul{margin:22px 15px 0;padding:14px 16px;background:#fff;border-radius:9px}
+.wl-bul li{position:relative;padding-left:14px;font-size:13.5px;line-height:21px;color:var(--ink2)}
+.wl-bul li+li{margin-top:8px}
+.wl-bul li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.wl-linked{margin:22px 15px 0;padding:16px;background:#fff;border-radius:9px}
+.wl-linked .hd{display:flex;align-items:center;gap:6px;font-size:15px;line-height:22px;font-weight:700;color:var(--wl-ok)}
+.wl-linked .hd .ic{width:20px;height:20px}
+.wl-linked dl,.wl-ln-acct{margin:10px 0 0}
+.wl-linked dl div,.wl-ln-acct div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:14px;line-height:20px;border-top:1px solid #f0f0f0}
+.wl-linked dt,.wl-ln-acct dt{color:var(--sub)}
+.wl-linked dd,.wl-ln-acct dd{margin:0;font-weight:500}
+
+/* オンライントレードの確認画面(アプリの中で開くブラウザの画面に当たるもの) */
+.wl-ln{height:calc(100% - var(--top) - 10px);max-height:none;border-radius:12px 12px 0 0;overflow:hidden}
+.wl-ln .sheet-grip{background:#f7f7f7}
+.wl-ln-bar{flex:none;position:relative;display:flex;align-items:center;height:46px;padding:0 10px;background:#f7f7f7;border-bottom:1px solid #e3e3e3}
+.wl-ln-done{position:relative;z-index:1;padding:11px 8px;margin-left:-2px;font-size:15px;color:#1a6fe0}
+.wl-ln-done:active{opacity:.5}
+.wl-ln-bar .url{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;font-size:13.5px;color:#333;white-space:nowrap}
+.wl-ln-bar .url .ic{width:13px;height:13px;color:#555}
+.wl-ln-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 20px calc(var(--bot) + 14px)}
+.wl-ln-brand{font-size:12px;line-height:18px;font-weight:700;color:var(--red);letter-spacing:.04em}
+.wl-ln-body h2{margin-top:4px;font-size:20px;line-height:28px;font-weight:700}
+.wl-ln-lead{margin-top:6px;font-size:13.5px;line-height:21px;color:var(--ink2)}
+.wl-ln-acct{margin-top:14px;padding:0 14px;border:1px solid #e3e3e3;border-radius:8px}
+.wl-ln-acct div:first-child{border-top:0}
+.wl-ln-body h3{margin-top:18px;font-size:14px;line-height:20px;font-weight:700}
+.wl-ln-perm{margin-top:4px}
+.wl-ln-perm li{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:14px;line-height:20px}
+.wl-ln-perm .ic{width:18px;height:18px;color:var(--wl-ok)}
+.wl-ln-note{margin-top:10px;padding:10px 12px;border-radius:8px;background:#f5f5f5;font-size:12.5px;line-height:19px;color:var(--sub)}
+.wl-ln-btns{display:flex;gap:10px;margin-top:20px}
+.wl-ln-btns .btn{flex:1;width:auto}
+
+/* 手順3 パスキーの登録 */
+.wl-pk-vis{display:flex;justify-content:center;gap:25px;margin:20px 15px 0;padding:22px 0;background:#fff;border-radius:9px;color:var(--red)}
+.wl-merits,.wl-can{margin:12px 15px 0;padding:4px 16px;background:#fff;border-radius:9px;text-align:left}
+.wl-merits li,.wl-can li{display:flex;gap:12px;padding:12px 0}
+.wl-merits li+li,.wl-can li+li{border-top:1px solid #efefef}
+.wl-merits .mi,.wl-can .mi{flex:none;width:36px;height:36px;border-radius:50%;background:var(--wl-tint);color:var(--red);display:flex;align-items:center;justify-content:center}
+.wl-merits .mi .ic,.wl-can .mi .ic{width:20px;height:20px}
+.wl-merits b,.wl-can b{display:block;font-size:14.5px;line-height:21px}
+.wl-merits p,.wl-can p{margin-top:2px;font-size:12.5px;line-height:19px;color:var(--sub)}
+
+/* 登録完了:緑の丸とチェックを描く */
+.wl-done .scr-body{text-align:center}
+.wl-done-mark{width:84px;height:84px;margin:34px auto 0}
+.wl-done-mark svg{width:84px;height:84px;overflow:visible}
+.wl-done-mark circle{fill:none;stroke:var(--wl-ok);stroke-width:4;stroke-dasharray:208;stroke-dashoffset:208;transform:rotate(-90deg);transform-origin:36px 36px;animation:wlDraw .5s ease-out forwards}
+.wl-done-mark path{fill:none;stroke:var(--wl-ok);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:46;stroke-dashoffset:46;animation:wlDraw .35s ease-out .4s forwards}
+@keyframes wlDraw{to{stroke-dashoffset:0}}
+.wl-done .wl-h{margin-top:18px}
+.wl-can{margin-top:24px;padding-top:14px}
+.wl-can h3{font-size:13px;line-height:18px;font-weight:700;color:var(--sub)}
+
+/* 説明の文は、文節の切れ目で折り返す(対応している Chrome など。ほかの端末では、ふつうの折り返し)。.nw の所は折り返さない */
+.wl .nw{white-space:nowrap}
+.wl-faq-q span,.wl-p,.wl-pks-lead,.wl-faq-a p,.wl-doc section p,.wl-doc li,.wl-doc dd,.wl-ln-lead,.wl-ln-note,.wl-bul li,.wl-merits p,.wl-can p,.wl-err span,.wl-tel .tm,.wl-call .tm{word-break:auto-phrase}
+
+/* 動きを減らす設定の端末では、明滅・走査・描く動きを止める(状態の色は変える) */
+@media (prefers-reduced-motion:reduce){
+  .is-auth .wl-ic,.wl-scan,.wl-scan .ln,.wl-rd-prog .ic,.wl-hint.is-warn{animation:none!important}
+  .wl-done-mark circle,.wl-done-mark path{animation:none;stroke-dashoffset:0}
+}
