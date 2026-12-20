@@ -1,0 +1,16 @@
+/* public.css — 公開版だけに足す、「非公式のモック」であることの表示 */
+
+/* PC(iPhone 風の枠で出すとき):枠のすぐ下に一文を出す */
+.pub-note{display:none}
+@media (min-width:520px) and (min-height:700px){
+  body{flex-direction:column;gap:22px}
+  #app{max-height:calc(100dvh - 124px)}
+  .pub-note{display:block;flex:none;margin:0;max-width:440px;padding:0 16px;text-align:center;font-size:12px;line-height:1.55;color:#4f5458}
+}
+
+/* スマホ(画面いっぱいで出すとき):開いたときに一度だけ出すお知らせ */
+.pub-dim{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.45)}
+.pub-box{width:100%;max-width:320px;padding:22px 20px 16px;border-radius:14px;background:#fff;color:var(--ink);font-size:14px;line-height:1.65}
+.pub-box h2{margin:0 0 10px;font-size:16px;line-height:1.4}
+.pub-box p{margin:0 0 10px}
+.pub-box .btn{margin-top:16px}

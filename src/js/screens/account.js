@@ -503,7 +503,7 @@ function settingsPage() {
       ${goRow('#/account/about', 'info', 'アプリについて', `ver.${VERSION}`)}
     </ul>
     <ul class="card ac-group ac-gap"><li><button type="button" class="ac-row ac-logout" data-act="logout">ログアウト</button></li></ul>
-    <p class="ac-copy"><span class="num">D-Port ver.${VERSION}</span><span>UI再現モック</span></p>`;
+    <p class="ac-copy"><span class="num">D-Port ver.${VERSION}</span><span>非公式のUI再現モック(大和証券とは関係ありません)</span></p>`;
   return subPage('settings', body, 'ac-settings');
 }
 
